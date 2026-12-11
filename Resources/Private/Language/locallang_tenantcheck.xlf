@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" datatype="plaintext" original="EXT:sysinfo/Resources/Private/Language/locallang_tenantcheck.xlf" date="2026-12-11T12:00:00Z" product-name="sysinfo">
+        <header/>
+        <body>
+            <trans-unit id="title" resname="title">
+                <source>Tenant Check</source>
+            </trans-unit>
+            <trans-unit id="intro" resname="intro">
+                <source>Files in fileadmin/templates/&lt;tenant&gt;/ and fileadmin/kunden/&lt;tenant&gt;/ belong to the site of their tenant. This check walks through all sys_file_reference entries and lists files that are used on pages of another site.</source>
+            </trans-unit>
+            <trans-unit id="notCounted" resname="notCounted">
+                <source>Not counted: deleted references, references of deleted records and deleted pages.</source>
+            </trans-unit>
+            <trans-unit id="violations.header" resname="violations.header">
+                <source>Files used outside of their tenant</source>
+            </trans-unit>
+            <trans-unit id="violations.none" resname="violations.none">
+                <source>All %1$s checked references are used within their tenant's site.</source>
+            </trans-unit>
+            <trans-unit id="violations.found" resname="violations.found">
+                <source>%1$s files with %2$s of %3$s references are used outside of their tenant's site, grouped by the site they are used in:</source>
+            </trans-unit>
+            <trans-unit id="search.label" resname="search.label">
+                <source>Search all findings</source>
+            </trans-unit>
+            <trans-unit id="search.placeholder" resname="search.placeholder">
+                <source>path, site, page ID, page title, table, UID …</source>
+            </trans-unit>
+            <trans-unit id="search.result" resname="search.result">
+                <source>%1$s references in %2$s sites match.</source>
+            </trans-unit>
+            <trans-unit id="search.badge" resname="search.badge">
+                <source>%1$s of %2$s references</source>
+            </trans-unit>
+            <trans-unit id="group.badge" resname="group.badge">
+                <source>%1$s files, %2$s references</source>
+            </trans-unit>
+            <trans-unit id="col.path" resname="col.path">
+                <source>Path</source>
+            </trans-unit>
+            <trans-unit id="col.tenantSite" resname="col.tenantSite">
+                <source>Tenant site</source>
+            </trans-unit>
+            <trans-unit id="col.pid" resname="col.pid">
+                <source>Page ID</source>
+            </trans-unit>
+            <trans-unit id="col.page" resname="col.page">
+                <source>Page</source>
+            </trans-unit>
+            <trans-unit id="col.record" resname="col.record">
+                <source>Record (table:UID)</source>
+            </trans-unit>
+            <trans-unit id="col.field" resname="col.field">
+                <source>Field</source>
+            </trans-unit>
+            <trans-unit id="col.sfrUid" resname="col.sfrUid">
+                <source>Reference UID</source>
+            </trans-unit>
+            <trans-unit id="pageHidden" resname="pageHidden">
+                <source>page hidden</source>
+            </trans-unit>
+            <trans-unit id="referenceHidden" resname="referenceHidden">
+                <source>reference hidden</source>
+            </trans-unit>
+            <trans-unit id="pageModule" resname="pageModule">
+                <source>page module</source>
+            </trans-unit>
+            <trans-unit id="tenants.header" resname="tenants.header">
+                <source>Tenant folders and their sites</source>
+            </trans-unit>
+            <trans-unit id="tenants.legend" resname="tenants.legend">
+                <source>exact = folder equals site identifier, name = similar name (please verify), config = extension configuration "tenantMap".</source>
+            </trans-unit>
+            <trans-unit id="col.folder" resname="col.folder">
+                <source>Folder</source>
+            </trans-unit>
+            <trans-unit id="col.sites" resname="col.sites">
+                <source>Site(s)</source>
+            </trans-unit>
+            <trans-unit id="col.source" resname="col.source">
+                <source>Matched by</source>
+            </trans-unit>
+            <trans-unit id="col.references" resname="col.references">
+                <source>References</source>
+            </trans-unit>
+            <trans-unit id="col.outside" resname="col.outside">
+                <source>Outside of tenant</source>
+            </trans-unit>
+            <trans-unit id="source.exact" resname="source.exact">
+                <source>exact</source>
+            </trans-unit>
+            <trans-unit id="source.name" resname="source.name">
+                <source>name</source>
+            </trans-unit>
+            <trans-unit id="source.config" resname="source.config">
+                <source>config</source>
+            </trans-unit>
+            <trans-unit id="unmapped.header" resname="unmapped.header">
+                <source>Folders without a site (not checked)</source>
+            </trans-unit>
+            <trans-unit id="unmapped.info" resname="unmapped.info">
+                <source>No site found for these folders. Assign them in the extension configuration "tenantMap" to check them.</source>
+            </trans-unit>
+            <trans-unit id="unmapped.references" resname="unmapped.references">
+                <source>%1$s references</source>
+            </trans-unit>
+            <trans-unit id="noSite" resname="noSite">
+                <source>- no site -</source>
+            </trans-unit>
+            <trans-unit id="index.description" resname="index.description">
+                <source>Files in fileadmin/templates/&lt;tenant&gt;/ and fileadmin/kunden/&lt;tenant&gt;/ that are used on pages of another site</source>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

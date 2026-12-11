@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" target-language="de" datatype="plaintext" original="EXT:sysinfo/Resources/Private/Language/locallang_tenantcheck.xlf" date="2026-12-11T12:00:00Z" product-name="sysinfo">
+        <header/>
+        <body>
+            <trans-unit id="title" resname="title">
+                <source>Tenant Check</source>
+                <target>Mandanten-Check</target>
+            </trans-unit>
+            <trans-unit id="intro" resname="intro">
+                <source>Files in fileadmin/templates/&lt;tenant&gt;/ and fileadmin/kunden/&lt;tenant&gt;/ belong to the site of their tenant. This check walks through all sys_file_reference entries and lists files that are used on pages of another site.</source>
+                <target>Dateien in fileadmin/templates/&lt;Mandant&gt;/ und fileadmin/kunden/&lt;Mandant&gt;/ gehören zur Site ihres Mandanten. Diese Prüfung durchläuft alle sys_file_reference-Einträge und listet Dateien auf, die auf Seiten einer anderen Site verwendet werden.</target>
+            </trans-unit>
+            <trans-unit id="notCounted" resname="notCounted">
+                <source>Not counted: deleted references, references of deleted records and deleted pages.</source>
+                <target>Nicht gezählt: gelöschte Verweise, Verweise gelöschter Datensätze und gelöschte Seiten.</target>
+            </trans-unit>
+            <trans-unit id="violations.header" resname="violations.header">
+                <source>Files used outside of their tenant</source>
+                <target>Dateien, die außerhalb ihres Mandanten verwendet werden</target>
+            </trans-unit>
+            <trans-unit id="violations.none" resname="violations.none">
+                <source>All %1$s checked references are used within their tenant's site.</source>
+                <target>Alle %1$s geprüften Verweise werden innerhalb der Site ihres Mandanten verwendet.</target>
+            </trans-unit>
+            <trans-unit id="violations.found" resname="violations.found">
+                <source>%1$s files with %2$s of %3$s references are used outside of their tenant's site, grouped by the site they are used in:</source>
+                <target>%1$s Dateien mit %2$s von %3$s Verweisen werden außerhalb der Site ihres Mandanten verwendet, gruppiert nach der Site, in der sie verwendet werden:</target>
+            </trans-unit>
+            <trans-unit id="search.label" resname="search.label">
+                <source>Search all findings</source>
+                <target>Alle Funde durchsuchen</target>
+            </trans-unit>
+            <trans-unit id="search.placeholder" resname="search.placeholder">
+                <source>path, site, page ID, page title, table, UID …</source>
+                <target>Pfad, Site, Seiten-ID, Seitentitel, Tabelle, UID …</target>
+            </trans-unit>
+            <trans-unit id="search.result" resname="search.result">
+                <source>%1$s references in %2$s sites match.</source>
+                <target>%1$s Verweise in %2$s Sites gefunden.</target>
+            </trans-unit>
+            <trans-unit id="search.badge" resname="search.badge">
+                <source>%1$s of %2$s references</source>
+                <target>%1$s von %2$s Verweisen</target>
+            </trans-unit>
+            <trans-unit id="group.badge" resname="group.badge">
+                <source>%1$s files, %2$s references</source>
+                <target>%1$s Dateien, %2$s Verweise</target>
+            </trans-unit>
+            <trans-unit id="col.path" resname="col.path">
+                <source>Path</source>
+                <target>Pfad</target>
+            </trans-unit>
+            <trans-unit id="col.tenantSite" resname="col.tenantSite">
+                <source>Tenant site</source>
+                <target>Site des Mandanten</target>
+            </trans-unit>
+            <trans-unit id="col.pid" resname="col.pid">
+                <source>Page ID</source>
+                <target>Seiten-ID</target>
+            </trans-unit>
+            <trans-unit id="col.page" resname="col.page">
+                <source>Page</source>
+                <target>Seite</target>
+            </trans-unit>
+            <trans-unit id="col.record" resname="col.record">
+                <source>Record (table:UID)</source>
+                <target>Datensatz (Tabelle:UID)</target>
+            </trans-unit>
+            <trans-unit id="col.field" resname="col.field">
+                <source>Field</source>
+                <target>Feld</target>
+            </trans-unit>
+            <trans-unit id="col.sfrUid" resname="col.sfrUid">
+                <source>Reference UID</source>
+                <target>Verweis-UID</target>
+            </trans-unit>
+            <trans-unit id="pageHidden" resname="pageHidden">
+                <source>page hidden</source>
+                <target>Seite verborgen</target>
+            </trans-unit>
+            <trans-unit id="referenceHidden" resname="referenceHidden">
+                <source>reference hidden</source>
+                <target>Verweis verborgen</target>
+            </trans-unit>
+            <trans-unit id="pageModule" resname="pageModule">
+                <source>page module</source>
+                <target>Seitenmodul</target>
+            </trans-unit>
+            <trans-unit id="tenants.header" resname="tenants.header">
+                <source>Tenant folders and their sites</source>
+                <target>Mandantenordner und ihre Sites</target>
+            </trans-unit>
+            <trans-unit id="tenants.legend" resname="tenants.legend">
+                <source>exact = folder equals site identifier, name = similar name (please verify), config = extension configuration "tenantMap".</source>
+                <target>exakt = Ordner entspricht dem Site-Identifier, Name = ähnlicher Name (bitte prüfen), Konfiguration = Extension-Konfiguration „tenantMap“.</target>
+            </trans-unit>
+            <trans-unit id="col.folder" resname="col.folder">
+                <source>Folder</source>
+                <target>Ordner</target>
+            </trans-unit>
+            <trans-unit id="col.sites" resname="col.sites">
+                <source>Site(s)</source>
+                <target>Site(s)</target>
+            </trans-unit>
+            <trans-unit id="col.source" resname="col.source">
+                <source>Matched by</source>
+                <target>Zugeordnet über</target>
+            </trans-unit>
+            <trans-unit id="col.references" resname="col.references">
+                <source>References</source>
+                <target>Verweise</target>
+            </trans-unit>
+            <trans-unit id="col.outside" resname="col.outside">
+                <source>Outside of tenant</source>
+                <target>Außerhalb des Mandanten</target>
+            </trans-unit>
+            <trans-unit id="source.exact" resname="source.exact">
+                <source>exact</source>
+                <target>exakt</target>
+            </trans-unit>
+            <trans-unit id="source.name" resname="source.name">
+                <source>name</source>
+                <target>Name</target>
+            </trans-unit>
+            <trans-unit id="source.config" resname="source.config">
+                <source>config</source>
+                <target>Konfiguration</target>
+            </trans-unit>
+            <trans-unit id="unmapped.header" resname="unmapped.header">
+                <source>Folders without a site (not checked)</source>
+                <target>Ordner ohne Site (nicht geprüft)</target>
+            </trans-unit>
+            <trans-unit id="unmapped.info" resname="unmapped.info">
+                <source>No site found for these folders. Assign them in the extension configuration "tenantMap" to check them.</source>
+                <target>Für diese Ordner wurde keine Site gefunden. Ordnen Sie sie in der Extension-Konfiguration „tenantMap“ zu, um sie zu prüfen.</target>
+            </trans-unit>
+            <trans-unit id="unmapped.references" resname="unmapped.references">
+                <source>%1$s references</source>
+                <target>%1$s Verweise</target>
+            </trans-unit>
+            <trans-unit id="noSite" resname="noSite">
+                <source>- no site -</source>
+                <target>- keine Site -</target>
+            </trans-unit>
+            <trans-unit id="index.description" resname="index.description">
+                <source>Files in fileadmin/templates/&lt;tenant&gt;/ and fileadmin/kunden/&lt;tenant&gt;/ that are used on pages of another site</source>
+                <target>Dateien in fileadmin/templates/&lt;Mandant&gt;/ und fileadmin/kunden/&lt;Mandant&gt;/, die auf Seiten einer anderen Site verwendet werden</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

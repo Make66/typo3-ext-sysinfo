@@ -1,0 +1,128 @@
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en"
+      xmlns:f="http://typo3.org/ns/TYPO3/Fluid/ViewHelpers"
+      xmlns:be="http://typo3.org/ns/TYPO3/CMS/Backend/ViewHelpers"
+      xmlns:core="http://typo3.org/ns/TYPO3/CMS/Core/ViewHelpers" data-namespace-typo3-fluid="true">
+
+<f:layout name="Module"/>
+
+<f:section name="Content">
+    <f:variable name="ll" value="LLL:EXT:sysinfo/Resources/Private/Language/locallang_tenantcheck.xlf:"/>
+    <h1>{f:translate(key: '{ll}title')}</h1>
+    <p>
+        {f:translate(key: '{ll}intro')}<br>
+        {f:translate(key: '{ll}notCounted')}
+    </p>
+
+    <h5>{f:translate(key: '{ll}violations.header')}</h5>
+    <f:if condition="{cntViolations} == 0">
+        <f:then>
+            <p><core:icon identifier="actions-check-circle-alt" size="small"/> {f:translate(key: '{ll}violations.none', arguments: {0: cntChecked})}</p>
+        </f:then>
+        <f:else>
+            <p><core:icon identifier="actions-exclamation-triangle" size="small"/>
+                {f:translate(key: '{ll}violations.found', arguments: {0: cntFiles, 1: cntViolations, 2: cntChecked})}</p>
+            <div class="form-group">
+                <label for="tenant-check-search" class="form-label">{f:translate(key: '{ll}search.label')}</label>
+                <input type="search" id="tenant-check-search" class="form-control" placeholder="{f:translate(key: '{ll}search.placeholder')}" autocomplete="off"
+                       data-label-result="{f:translate(key: '{ll}search.result')}"
+                       data-label-badge="{f:translate(key: '{ll}search.badge')}">
+                <p class="form-text" id="tenant-check-search-result" aria-live="polite"></p>
+            </div>
+
+            <div class="panel-group" id="tenant-check-groups">
+                <f:for each="{groups}" as="group" iteration="gi">
+                    <div class="panel panel-default" data-tenant-site="{group.site}">
+                        <h3 class="panel-heading" role="tab" id="tenant-check-heading-{gi.index}">
+                            <div class="panel-heading-row">
+                                <button class="panel-button collapsed" type="button"
+                                        data-bs-toggle="collapse"
+                                        data-bs-target="#tenant-check-body-{gi.index}"
+                                        aria-controls="tenant-check-body-{gi.index}"
+                                        aria-expanded="false">
+                                    <div class="panel-title"><strong>{group.site}</strong></div>
+                                    <div class="panel-badge">
+                                        <span class="badge badge-warning" data-tenant-count="{group.cntViolations}">{f:translate(key: '{ll}group.badge', arguments: {0: group.cntFiles, 1: group.cntViolations})}</span>
+                                    </div>
+                                    <span class="caret"></span>
+                                </button>
+                            </div>
+                        </h3>
+                        <div id="tenant-check-body-{gi.index}" class="panel-collapse collapse" aria-labelledby="tenant-check-heading-{gi.index}">
+                            <div class="panel-body panel-body-overflow">
+                                <table class="table table-striped table-hover">
+                                    <thead>
+                                    <tr>
+                                        <th>{f:translate(key: '{ll}col.path')}</th>
+                                        <th>{f:translate(key: '{ll}col.tenantSite')}</th>
+                                        <th>{f:translate(key: '{ll}col.pid')}</th>
+                                        <th>{f:translate(key: '{ll}col.page')}</th>
+                                        <th>{f:translate(key: '{ll}col.record')}</th>
+                                        <th>{f:translate(key: '{ll}col.field')}</th>
+                                        <th>{f:translate(key: '{ll}col.sfrUid')}</th>
+                                    </tr>
+                                    </thead>
+                                    <tbody>
+                                    <f:for each="{group.violations}" as="v">
+                                        <tr>
+                                            <td>{v.path}</td>
+                                            <td>{v.tenantSites}</td>
+                                            <td>
+                                                <f:if condition="{v.pageHidden}"><core:icon identifier="actions-eye-slash" size="small" title="{f:translate(key: '{ll}pageHidden')}"/></f:if>
+                                                {v.pid}
+                                            </td>
+                                            <td><be:link.editRecord uid="{v.pid}" table="pages" returnUrl="{f:be.uri(route: 'tools_sysinfo')}">{v.pageTitle}</be:link.editRecord>
+                                                (<f:be.link route="web_layout" parameters="{id: v.pid}">{f:translate(key: '{ll}pageModule')}</f:be.link>)
+                                            </td>
+                                            <td><be:link.editRecord uid="{v.uid}" table="{v.table}" returnUrl="{f:be.uri(route: 'tools_sysinfo')}">{v.table}:{v.uid}</be:link.editRecord></td>
+                                            <td>{v.field}</td>
+                                            <td>
+                                                <f:if condition="{v.sfrHidden}"><core:icon identifier="actions-eye-slash" size="small" title="{f:translate(key: '{ll}referenceHidden')}"/></f:if>
+                                                {v.sfrUid}
+                                            </td>
+                                        </tr>
+                                    </f:for>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </f:for>
+            </div>
+        </f:else>
+    </f:if>
+
+    <h5>{f:translate(key: '{ll}tenants.header')}</h5>
+    <p>{f:translate(key: '{ll}tenants.legend')}</p>
+    <table class="table table-sm">
+        <thead>
+        <tr>
+            <th>{f:translate(key: '{ll}col.folder')}</th>
+            <th>{f:translate(key: '{ll}col.sites')}</th>
+            <th>{f:translate(key: '{ll}col.source')}</th>
+            <th>{f:translate(key: '{ll}col.references')}</th>
+            <th>{f:translate(key: '{ll}col.outside')}</th>
+        </tr>
+        </thead>
+        <tbody>
+        <f:for each="{tenants}" as="t">
+            <tr>
+                <td>{t.folder}</td>
+                <td><f:for each="{t.sites}" as="site" iteration="i">{site}<f:if condition="{i.isLast}"><f:else>, </f:else></f:if></f:for></td>
+                <td>{f:translate(key: '{ll}source.{t.source}')}</td>
+                <td>{t.cnt}</td>
+                <td>{t.cntViolations}</td>
+            </tr>
+        </f:for>
+        </tbody>
+    </table>
+
+    <f:if condition="{unmapped}">
+        <h5>{f:translate(key: '{ll}unmapped.header')}</h5>
+        <p><core:icon identifier="actions-info-circle" size="small"/>
+            {f:translate(key: '{ll}unmapped.info')}</p>
+        <f:for each="{unmapped}" key="folder" as="cnt">
+            {folder} ({f:translate(key: '{ll}unmapped.references', arguments: {0: cnt})})<br>
+        </f:for>
+    </f:if>
+</f:section>
+</html>

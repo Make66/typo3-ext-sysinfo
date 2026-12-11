@@ -9,6 +9,7 @@ use Taketool\Sysinfo\Service\DeprecationService;
 use Taketool\Sysinfo\Service\FlexformService;
 use Taketool\Sysinfo\Service\Mod1Service;
 use Taketool\Sysinfo\Service\SyslogService;
+use Taketool\Sysinfo\Service\TenantCheckService;
 use Taketool\Sysinfo\Service\UserService;
 use Taketool\Sysinfo\Utility\SysinfoUtility;
 use TYPO3\CMS\Backend\Attribute\AsController;
@@ -187,6 +188,7 @@ class Mod1Controller extends ActionController
         protected readonly PageRepository $pageRepository,
         protected readonly SiteConfiguration $siteConfiguration,
         protected readonly SyslogService $syslogService,
+        protected readonly TenantCheckService $tenantCheckService,
         protected readonly UserService $userService
     ){
         $this->backendUserAuthentication = $GLOBALS['BE_USER'];
@@ -418,6 +420,44 @@ class Mod1Controller extends ActionController
         ]);
 
         return $this->moduleTemplate->renderResponse('Mod1/FileCheck');
+    }
+
+    /**
+     * files in fileadmin/templates/<tenant>/ and fileadmin/kunden/<tenant>/ referenced from pages of another site
+     */
+    public function tenantCheckAction(): ResponseInterface
+    {
+        $result = $this->tenantCheckService->check();
+
+        // group by the site the file is used in
+        $groups = [];
+        foreach ($result['violations'] as $violation) {
+            $site = $violation['usedInSite']
+                ?: LocalizationUtility::translate('LLL:EXT:sysinfo/Resources/Private/Language/locallang_tenantcheck.xlf:noSite');
+            $groups[$site] ??= ['site' => $site, 'violations' => [], 'files' => []];
+            $groups[$site]['violations'][] = $violation;
+            $groups[$site]['files'][$violation['path']] = true;
+        }
+        ksort($groups);
+        foreach ($groups as &$group) {
+            $group['cntViolations'] = count($group['violations']);
+            $group['cntFiles'] = count($group['files']);
+            unset($group['files']);
+        }
+        unset($group);
+
+        $this->pageRenderer->loadJavaScriptModule('@taketool/sysinfo/tenantCheck.js');
+        $this->moduleTemplate->assignMultiple($this->globalTemplateVars);
+        $this->moduleTemplate->assignMultiple([
+            'groups' => array_values($groups),
+            'cntViolations' => count($result['violations']),
+            'cntFiles' => count(array_unique(array_column($result['violations'], 'path'))),
+            'cntChecked' => $result['cntChecked'],
+            'tenants' => $result['tenants'],
+            'unmapped' => $result['unmapped'],
+        ]);
+
+        return $this->moduleTemplate->renderResponse('Mod1/TenantCheck');
     }
 
     public function flexformAction(): ResponseInterface

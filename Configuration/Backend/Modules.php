@@ -27,6 +27,7 @@ return [
                 'flexform',
                 'deprecation','deprecationHide','deprecationClearHide','deprecationDelete',
                 'fileCheck',
+                'tenantCheck',
                 'syslog','syslogDelete',
                 'securityCheck',
                 'checkDomains','deleteFile','plugins','allTemplates','rootTemplates','viewFile'

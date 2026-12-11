@@ -59,6 +59,11 @@ class Mod1Service extends ActionController
         return $all;
     }
 
+    protected function getLanguageService(): \TYPO3\CMS\Core\Localization\LanguageService
+    {
+        return $GLOBALS['LANG'];
+    }
+
     public function addDocHeaderButtons(ModuleTemplate $moduleTemplate, UriBuilder $uriBuilder): void
     {
         $iconFactory = GeneralUtility::makeInstance(IconFactory::class);
@@ -70,6 +75,10 @@ class Mod1Service extends ActionController
         */
         //$languageService = $this->getLanguageService();
         $buttonBar = $moduleTemplate->getDocHeaderComponent()->getButtonBar();
+        // translated button labels, others keep the label from the list below
+        $buttonLabels = [
+            'tenantCheck' => $this->getLanguageService()->sL('LLL:EXT:sysinfo/Resources/Private/Language/locallang_tenantcheck.xlf:title'),
+        ];
         foreach([
                     'index' => 'Mod1:Home:actions-house',
                     'user' => 'Mod1:User:status-user-group-backend',
@@ -77,6 +86,7 @@ class Mod1Service extends ActionController
                     //'crawler' => 'Crawl:Crawler:actions-debug',
                     'deprecation' => 'Mod1:Deprecations:actions-exclamation-triangle',
                     'fileCheck' => 'Mod1:File Check:install-scan-extensions',
+                    'tenantCheck' => 'Mod1:Tenant Check:apps-filetree-mount',
                     'syslog' => 'Mod1:Syslog:actions-debug',
                     'securityCheck' => 'Mod1:Security Check:module-security',
                     'shaOne' => 'Sha1:Typo3 SHA1:actions-extension',
@@ -86,6 +96,7 @@ class Mod1Service extends ActionController
                 ] as $action => $param)
         {
             list($controller, $title, $icon) = explode(':', $param);
+            $title = $buttonLabels[$action] ?? $title;
             $addButton = $buttonBar->makeLinkButton()
                 ->setTitle($title)
                 ->setShowLabelText($action)

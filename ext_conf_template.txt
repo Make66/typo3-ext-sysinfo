@@ -6,3 +6,5 @@ ffPrefix =
 ffCTypes =
 # cat=Flexform; type=string; label=Flexform fields to investigate as CSV
 ffFields = image,overlayImage,link,buttonLink
+# cat=TenantCheck; type=string; label=Tenant folder to site mapping, overrides name matching. CSV of folder=site1|site2, folder is "<tenant>" or "templates/<tenant>" / "kunden/<tenant>". Empty site list = shared folder, not checked. Example: kunden/Ablage=gemeindewerke, fonts=
+tenantMap =
