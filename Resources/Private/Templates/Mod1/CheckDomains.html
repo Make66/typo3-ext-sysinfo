@@ -1,55 +1,44 @@
-{namespace tt=Taketool\Sysinfo\ViewHelpers}
-<html xmlns="http://www.w3.org/1999/xhtml" lang="en"
-      xmlns:v="http://typo3.org/ns/FluidTYPO3/Vhs/ViewHelpers"
-      xmlns:f="http://typo3.org/ns/TYPO3/Fluid/ViewHelpers"
-      xmlns:core="http://typo3.org/ns/TYPO3/CMS/Core/ViewHelpers" data-namespace-typo3-fluid="true">
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      xmlns:core="http://typo3.org/ns/TYPO3/CMS/Core/ViewHelpers"
+      data-namespace-typo3-fluid="true">
 
 <f:layout name="Module"/>
 
 <f:section name="Content">
+    <h1><f:translate key="domains.title"/></h1>
+    <p><f:translate key="domains.intro"/></p>
+    <p class="text-body-secondary"><f:translate key="domains.hint"/></p>
 
-    <f:asset.script nonce="{f:security.nonce()}" identifier="jsInlineCode">{jsInlineCode}</f:asset.script>
+    <template id="sysinfo-icon-ok"><span class="text-success"><core:icon identifier="actions-check" size="small"/></span></template>
+    <template id="sysinfo-icon-warning"><span class="text-warning"><core:icon identifier="actions-exclamation-triangle" size="small"/></span></template>
+    <template id="sysinfo-icon-error"><span class="text-danger"><core:icon identifier="actions-close" size="small"/></span></template>
 
-    <h1>Domain Check</h1>
-    <p>See wich Domains have robots.txt, sitemap.xml or 404</p>
-
-    <table class="table" style="width: min-content;">
+    <table class="table table-sm w-auto" id="sysinfo-check-domains" data-sites="{sitesJson}" data-checks="{checksJson}">
+        <thead>
         <tr>
-            <th>&nbsp;</th>
-            <th>site</th>
-            <th>base URL</th>
-            <th>robots.txt</th>
-            <th>sitemap.xml</th>
-            <th>404</th>
-            <th>404.html</th>
-            <th>&nbsp;</th>
-            <th>&nbsp;</th>
+            <th></th>
+            <th><f:translate key="col.site"/></th>
+            <th><f:translate key="domains.baseUrl"/></th>
+            <f:for each="{checks}" key="type" as="file"><th class="text-center"><f:translate key="domains.check.{type}"/></th></f:for>
         </tr>
-        <f:for each="{allDomains}" as="domain" key="id" iteration="i">
+        </thead>
+        <tbody>
+        <f:for each="{sites}" as="site" iteration="i">
             <tr>
                 <td>{i.cycle}</td>
-                <td nowrap="true">
-                    <a title="Edit" class="btn btn-default" href="{tt:be.editSite(site: '{domain.site}')}">
-                        <core:icon identifier="actions-file-edit" size="small"/>
-                        {domain.site}
+                <td class="text-nowrap">
+                    <f:variable name="returnUrl" value="{f:be.uri(route: 'tools_sysinfo.Mod1_checkDomains')}"/>
+                    <a class="btn btn-default btn-sm" href="{f:be.uri(route: 'site_configuration.edit', parameters: {site: site.site, returnUrl: returnUrl})}" title="{f:translate(key: 'domains.edit')}">
+                        <core:icon identifier="actions-file-edit" size="small"/> {site.site}
                     </a>
                 </td>
-                <td nowrap="true">{domain.baseUrl}</td>
-                <td id="robots-{domain.site}" style="color:gray; text-align: center;">
-                    <core:icon identifier="actions-question" size="small"/>
-                </td>
-                <td id="sitemap-{domain.site}" style="color:gray; text-align: center;">
-                    <core:icon identifier="actions-question" size="small"/>
-                </td>
-                <td id="404-{domain.site}" style="color:gray; text-align: center;">
-                    <core:icon identifier="actions-question" size="small"/>
-                </td>
-                <td id="404html-{domain.site}" style="color:gray; text-align: center;">
-                    <core:icon identifier="actions-question" size="small"/>
-                </td>
+                <td class="text-nowrap"><a href="{site.url}" target="_blank" rel="noopener">{site.url}</a></td>
+                <f:for each="{checks}" key="type" as="file">
+                    <td id="{type}-{site.site}" class="text-center text-body-secondary"><core:icon identifier="actions-question" size="small"/></td>
+                </f:for>
             </tr>
         </f:for>
+        </tbody>
     </table>
-    <f:be.pageRenderer includeJavaScriptModules="{0: '@taketool/sysinfo/checkSites.js'}" />
 </f:section>
 </html>

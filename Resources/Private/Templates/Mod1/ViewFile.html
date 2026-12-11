@@ -1,21 +1,32 @@
-{namespace tt=Taketool\Sysinfo\ViewHelpers}
-<html xmlns="http://www.w3.org/1999/xhtml" lang="en"
-      xmlns:v="http://typo3.org/ns/FluidTYPO3/Vhs/ViewHelpers"
-      xmlns:f="http://typo3.org/ns/TYPO3/Fluid/ViewHelpers"
-      xmlns:core="http://typo3.org/ns/TYPO3/CMS/Core/ViewHelpers" data-namespace-typo3-fluid="true">
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      xmlns:core="http://typo3.org/ns/TYPO3/CMS/Core/ViewHelpers"
+      data-namespace-typo3-fluid="true">
 
 <f:layout name="Module"/>
 
 <f:section name="Content">
-    <h1>View File</h1>
-    <p>See content of [{file}]</p>
+    <h1><f:translate key="viewFile.title"/></h1>
+    <p><code>{file}</code></p>
 
-    <pre>{content}</pre>
-
-    <p style="margin-top: 3em;">
-        <f:link.action class="btn btn-default" action="securityCheck">zurück</f:link.action>
-        <f:link.action class="btn btn-default" action="deleteFile" arguments="{file:file}">delete (really!)</f:link.action>
-    </p>
-
+    <f:if condition="{isAllowed}">
+        <f:then>
+            <pre>{content}</pre>
+            <div class="d-flex gap-2 mt-4">
+                <f:link.action action="securityCheck" class="btn btn-default"><f:translate key="back"/></f:link.action>
+                <f:form action="deleteFile" arguments="{file: file}">
+                    <f:variable name="labelDelete" value="{f:translate(key: 'delete')}"/>
+                    <f:variable name="labelCancel" value="{f:translate(key: 'cancel')}"/>
+                    <f:variable name="labelConfirm" value="{f:translate(key: 'viewFile.confirmDelete')}"/>
+                    <f:form.button class="btn btn-danger t3js-modal-trigger" data="{severity: 'warning', title: labelDelete, bs-content: labelConfirm, button-close-text: labelCancel, button-ok-text: labelDelete}">
+                        <core:icon identifier="actions-delete"/> <f:translate key="delete"/>
+                    </f:form.button>
+                </f:form>
+            </div>
+        </f:then>
+        <f:else>
+            <p class="text-danger"><f:translate key="viewFile.notAllowed"/></p>
+            <f:link.action action="securityCheck" class="btn btn-default"><f:translate key="back"/></f:link.action>
+        </f:else>
+    </f:if>
 </f:section>
 </html>

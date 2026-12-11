@@ -1,102 +1,64 @@
-^^{namespace tt=Taketool\Sysinfo\ViewHelpers}
-<html data-namespace-typo3-fluid="true" lang="en"
-      xmlns="http://www.w3.org/1999/xhtml"
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
       xmlns:core="http://typo3.org/ns/TYPO3/CMS/Core/ViewHelpers"
-      xmlns:f="http://typo3.org/ns/TYPO3/Fluid/ViewHelpers"
-      xmlns:v="http://typo3.org/ns/FluidTYPO3/Vhs/ViewHelpers">
+      data-namespace-typo3-fluid="true">
 
 <f:layout name="Module"/>
-<f:debug>{_all}</f:debug>
+
 <f:section name="Content">
-
-    <f:flashMessages/>
-
-    <h1>Flexform</h1>
-    <p>Choose one of the following CTypes (or configure some in Extrension Configuration)</p>
-
-    <ul>
-        <f:for as="cType" each="{extConf.ffCTypes}">
-            <li style="">
-                <f:link.action action="flexform" arguments="{cType: cType}">{cType}
-                    {core:icon(identifier:'actions-link', title: 'select to continue')}
-                </f:link.action>
-            </li>
-        </f:for>
-    </ul>
-
-    <f:if condition="{ffData}">
+    <h1><f:translate key="flexform.title"/></h1>
+    <f:if condition="{extConf.ffCTypes}">
         <f:then>
-            <h3>Listing {f:if(condition:cType, then: 'for [{cType}]')}</h3>
-            <p>({ffData->f:count()} entries)</p>
-
-            <table>
-                <thead>
-                <th>uid</th>
-                <th>pid</th>
-                <th>hid</th>
-                <td>|</td>
-                <th>del</th>
-                <th>header</th>
-                <th>values</th>
-                </thead>
-                <tbody>
-                <f:for each="{ffData}" key="key" as="f">
-                    <tr style="border-top: 1px solid #CCCCCC">
-                        <td nowrap="true" style="vertical-align: top">uid:{f.uid}</td>
-                        <td style="vertical-align: top">pid:{f.pid}</td>
-                        <td style="color:red; vertical-align: top;">
-                            <f:if condition="{f.hidden}">
-                                <core:icon identifier="actions-close"/>
-                            </f:if>
-                        </td>
-                        <td style="vertical-align: top;">|</td>
-                        <td style="color:red; vertical-align: top;">
-                            <f:if condition="{f.deleted}">
-                                <core:icon identifier="actions-close"/>
-                            </f:if>
-                        </td>
-                        <td style="vertical-align: top">{f.header}</td>
-                        <td style="">
-                            <table>
-                                <f:for each="{f.ff}" key="key" as="val">
-                                    <tr>
-
-                                        <f:if condition="{key} == 'images'">
-                                            <f:then>
-                                                <f:for each="{val}" key="key" as="v">
-                                                image[{key}]: {v}<br>
-                                                </f:for>
-                                            </f:then>
-                                            <f:else>
-                                                <f:if condition="{key} == files">
-                                                    <f:then>
-                                                        <f:for each="{val}" key="key" as="v">
-                                                            file[{key}]: {v}<br>
-                                                        </f:for>
-                                                    </f:then>
-                                                    <f:else>
-                                                        <td>{key}:</td>
-                                                        <td>{val}</td>
-                                                    </f:else>
-                                                </f:if>
-                                            </f:else>
-                                        </f:if>
-
-                                    </tr>
-                                </f:for>
-                            </table>
-                        </td>
-                    </tr>
+            <p><f:translate key="flexform.intro"/></p>
+            <ul>
+                <f:for each="{extConf.ffCTypes}" as="type">
+                    <li><f:link.action action="flexform" arguments="{cType: type}">{type}</f:link.action></li>
                 </f:for>
-                </tbody>
-            </table>
+            </ul>
         </f:then>
-        <f:else>
-            <f:if condition="{cType}">
-                <p style="color:red;">No data for content element "{extConf.ffPrefix}_{cType}"</p>
-            </f:if>
-        </f:else>
+        <f:else><p><f:translate key="flexform.notConfigured"/></p></f:else>
+    </f:if>
+
+    <f:if condition="{cType}">
+        <f:if condition="{ffData}">
+            <f:then>
+                <h2><f:translate key="flexform.listing" arguments="{0: cType, 1: '{ffData -> f:count()}'}"/></h2>
+                <table class="table table-sm">
+                    <thead>
+                    <tr>
+                        <th><f:translate key="col.uid"/></th>
+                        <th><f:translate key="col.pid"/></th>
+                        <th><f:translate key="state.hidden"/></th>
+                        <th><f:translate key="state.deleted"/></th>
+                        <th><f:translate key="col.header"/></th>
+                        <th><f:translate key="flexform.values"/></th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <f:for each="{ffData}" as="row">
+                        <tr>
+                            <td>{row.uid}</td>
+                            <td>{row.pid}</td>
+                            <td><f:if condition="{row.hidden}"><core:icon identifier="actions-check"/></f:if></td>
+                            <td><f:if condition="{row.deleted}"><core:icon identifier="actions-check"/></f:if></td>
+                            <td>
+                                <f:if condition="!{row.hasFlexform}"><span class="text-danger"><f:translate key="flexform.noFlexform"/></span></f:if>
+                                {row.header}
+                            </td>
+                            <td>
+                                <f:for each="{row.ff}" key="field" as="value">
+                                    <f:if condition="{field} == 'images' || {field} == 'files'">
+                                        <f:then><f:for each="{value}" key="index" as="item">{field}[{index}]: {item}<br></f:for></f:then>
+                                        <f:else>{field}: {value}<br></f:else>
+                                    </f:if>
+                                </f:for>
+                            </td>
+                        </tr>
+                    </f:for>
+                    </tbody>
+                </table>
+            </f:then>
+            <f:else><p class="text-danger"><f:translate key="flexform.noData" arguments="{0: cType}"/></p></f:else>
+        </f:if>
     </f:if>
 </f:section>
-
 </html>

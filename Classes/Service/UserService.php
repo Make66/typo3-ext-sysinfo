@@ -1,134 +1,84 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Taketool\Sysinfo\Service;
 
-use Doctrine\DBAL\Exception;
 use TYPO3\CMS\Core\Database\ConnectionPool;
-use TYPO3\CMS\Core\Utility\DebugUtility;
+use TYPO3\CMS\Core\Utility\GeneralUtility;
 
-class UserService
+final class UserService
 {
-    private array $allGroups = [];
-    private int $subGroupLevel = 0;
-    private array $users;
+    private const MAX_DEPTH = 10;
 
     public function __construct(
-        protected readonly ConnectionPool $connectionPool,
-    )
-    {}
+        private readonly ConnectionPool $connectionPool,
+    ) {}
 
     /**
-     * @throws Exception
+     * One node per group with its users and (recursively) its subgroups.
+     *
+     * @return list<array{uid: int, title: string, users: list<array>, children: list<array>, selfReference: bool, maxDepthReached: bool}>
      */
-    public function buildGroupTree(): string
+    public function getGroupTree(): array
     {
-        $result = '';
-        $groups = $this->getGroups();
-        $this->users = $this->getUsers();
-        //DebugUtility::debug($this->users, '$this->users');
-
-        // find parent groups
-        $parentGroups = [];
-        foreach ($groups as $g) {
-            $this->allGroups[$g['uid']] = $g;
-            /*
-            if ($g['subgroup'] != '') {  // @todo
-                $parentGroups[$g['uid']] = $g;
-            }
-            */
+        $groups = [];
+        foreach ($this->fetch('be_groups', ['uid', 'title', 'subgroup']) as $row) {
+            $groups[(int)$row['uid']] = $row;
         }
-        //DebugUtility::debug($this->allGroups, 'allGroups');
-        //DebugUtility::debug($parentGroups, '$parentGroups');
-        foreach($this->allGroups as $uid => $pG) {
-            $this->subGroupLevel = 0;
-            $result .= '<ul>' . $this->getSubGroups($uid) . '</ul>';
-        }
-        return $result;
-    }
-
-    private function getSubGroups($gUid)
-    {
-        $this->subGroupLevel += 1;
-        //DebugUtility::debug($this->allGroups[$gUid]['subgroup'],$gUid.':'.$this->allGroups[$gUid]['title']);
-        if ($this->allGroups[$gUid]['subgroup'] == '') {
-            $this->subGroupLevel -= 1;
-            return '<li>' . $gUid . ':<b>' . $this->allGroups[$gUid]['title'] . '</b><br>' . $this->usersFromGroups($gUid) . '</li>';
-        }
-        $res = '<li>' . $gUid . ':<b>' . $this->allGroups[$gUid]['title']  . '</b><br>'
-            . $this->usersFromGroups($gUid)
-            . '</li><ul>';
-        if ($this->subGroupLevel <10) {
-            foreach (explode(',', $this->allGroups[$gUid]['subgroup']) as $uid) {
-                if ((int)$uid == $gUid) {
-                    $res .= '<span class="text-primary">** self reference detected **</span>';
-                } else {
-                    $res .= $this->getSubGroups((int)$uid);
-                }
-            }
-        } else {
-            $res .= '<span class="text-primary">** maximum level reached **</span>';
-        }
-
-        return $res . '</ul>';
-    }
-
-    /**
-     * @throws Exception
-     */
-    private function getUsers(): array
-    {
-        $q = $this->connectionPool->getQueryBuilderForTable('be_users');
-        $res = $q
-            ->select('uid', 'username', 'usergroup', 'realName', 'admin')
-            ->from('be_users')
-            ->where(
-                $q->expr()->eq('deleted', 0)
-            )
-            ->executeQuery()
-            ->fetchAllAssociative();
-
-        $users = [];
-        foreach ($res as $r) {
-            $users[$r['uid']] = [
-                'username' => $r['username'],
-                'realName' => $r['realName'],
-                'usergroup' => $r['usergroup'],
-                'admin' => $r['admin'],
-            ];
-        }
-        return $users;
-    }
-
-    /**
-     * @throws Exception
-     */
-    private function getGroups(): array
-    {
-        $q = $this->connectionPool->getQueryBuilderForTable('be_groups');
-        return $q
-            ->select('uid', 'title', 'subgroup')
-            ->from('be_groups')
-            ->where(
-                $q->expr()->eq('deleted', 0)
-            )
-            ->executeQuery()
-            ->fetchAllAssociative();
-    }
-
-    private function usersFromGroups($gUid): string
-    {
-        $res = '';
-        $users = [];
-        foreach ($this->users as $u) {
-            if (!empty($u['usergroup'])) {
-                $userGroups = explode(',', $u['usergroup']);
-                if (in_array($gUid, $userGroups) ) $users[] = ($u['admin'] == 1)
-                    ? '<span class=".text-primary">' . $u['username'] . '</span>'
-                    : $u['username'] . ' (' . $u['realName'] . ')';
+        $usersByGroup = [];
+        foreach ($this->fetch('be_users', ['uid', 'username', 'usergroup', 'realName', 'admin']) as $user) {
+            foreach (GeneralUtility::intExplode(',', (string)$user['usergroup'], true) as $groupUid) {
+                $usersByGroup[$groupUid][] = [
+                    'username' => (string)$user['username'],
+                    'realName' => (string)$user['realName'],
+                    'admin' => (bool)$user['admin'],
+                ];
             }
         }
-        asort($users);
-        if ($users) return '<ul><li>' . implode('<br>', $users) . '</li></ul>';
-        else return '';
+        foreach ($usersByGroup as &$users) {
+            usort($users, static fn(array $a, array $b): int => strnatcasecmp($a['username'], $b['username']));
+        }
+        unset($users);
+
+        $tree = [];
+        foreach (array_keys($groups) as $uid) {
+            $tree[] = $this->buildNode($uid, $groups, $usersByGroup, 1);
+        }
+        return $tree;
+    }
+
+    private function buildNode(int $uid, array $groups, array $usersByGroup, int $depth): array
+    {
+        $node = [
+            'uid' => $uid,
+            'title' => (string)($groups[$uid]['title'] ?? '?'),
+            'users' => $usersByGroup[$uid] ?? [],
+            'children' => [],
+            'selfReference' => false,
+            'maxDepthReached' => false,
+        ];
+        $subgroups = GeneralUtility::intExplode(',', (string)($groups[$uid]['subgroup'] ?? ''), true);
+        if ($subgroups === []) {
+            return $node;
+        }
+        if ($depth >= self::MAX_DEPTH) {
+            $node['maxDepthReached'] = true;
+            return $node;
+        }
+        foreach ($subgroups as $subgroup) {
+            if ($subgroup === $uid) {
+                $node['selfReference'] = true;
+                continue;
+            }
+            $node['children'][] = $this->buildNode($subgroup, $groups, $usersByGroup, $depth + 1);
+        }
+        return $node;
+    }
+
+    private function fetch(string $table, array $fields): array
+    {
+        $queryBuilder = $this->connectionPool->getQueryBuilderForTable($table);
+        return $queryBuilder->select(...$fields)->from($table)->orderBy('uid')->executeQuery()->fetchAllAssociative();
     }
 }

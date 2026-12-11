@@ -1,155 +1,138 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Taketool\Sysinfo\Service;
 
-use Doctrine\DBAL\Exception;
-use Taketool\Sysinfo\Domain\Model\LogEntry;
-use Taketool\Sysinfo\Domain\Repository\LogEntryRepository;
-use Taketool\Sysinfo\Utility\SysinfoUtility;
-use TYPO3\CMS\Belog\Domain\Model\Constraint;
 use TYPO3\CMS\Core\Configuration\ExtensionConfiguration;
 use TYPO3\CMS\Core\Core\Environment;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
 
-class DeprecationService
+final class DeprecationService
 {
+    private const FILE_PATTERN = '/^typo3_deprecations_[A-Za-z0-9_.-]+\.log$/';
+
     public function __construct(
-    ){}
+        private readonly ExtensionConfiguration $extensionConfiguration,
+    ) {}
 
-    public static function getLog($logFileName=''): array
+    /**
+     * @return array{logFile: string, logFiles: list<string>, res: array, cntHidden: int}
+     */
+    public function getLog(string $logFile = ''): array
     {
-        $res = [];
-        $msg = '';
-        $logFiles = [];
-        $file2process = $logFileName;
-        $logPath = Environment::getProjectPath() . '/var/log/';
-
-        // find log file(s)
-        $dir = dir($logPath);
-        if ($dir !== false) {
-            while (false !== ($entry = $dir->read())) {
-                if (str_contains($entry, 'typo3_deprecations_')) {
-                    $logFiles[] = $entry;
-                }
-            }
-            $dir->close();
+        $logFiles = $this->getLogFiles();
+        if ($logFile === '' && count($logFiles) === 1) {
+            $logFile = $logFiles[0];
         }
-
-        // Fetch logs
-        if (count($logFiles) == 1 || $logFileName != '')
-        {
-            $file2process = ($logFileName == '')
-                ? $logFiles[0]
-                : $logFileName;
-            $res = self::process($logPath . $file2process);
-        }
-
-        //\nn\t3::debug($logFiles);
+        $path = $this->resolveLogFile($logFile);
 
         return [
-            'logFile' => $file2process,
+            'logFile' => $path === null ? '' : $logFile,
             'logFiles' => $logFiles,
-            'res' => $res,
-            'msg' => (count($logFiles) == 0) ? 'No deprecation log file found.' : '',
+            'res' => $path === null ? [] : $this->parse($path),
+            'cntHidden' => count($this->getHides()),
         ];
     }
 
-    private static function process($filePath): array
+    public function deleteLog(string $logFile): bool
     {
-        $res = [];
-        $fileRows = file($filePath);
-        $hides = self::getHides();
-        foreach ($fileRows as $row)
-        {
-            // NOTICE; special treatment for Notice with "Automatic TCA migration done during bootstrap"
-            // => drop line because it contains no valuable information
-            if (str_contains($row, 'Automatic TCA migration done during bootstrap')) continue;
+        $path = $this->resolveLogFile($logFile);
+        return $path !== null && @unlink($path);
+    }
 
-            if (strpos($row, '[NOTICE]'))
-            {
-                $issue = trim(substr($row, strpos($row, 'TYPO3 Deprecation Notice:')+26));
-                $sha1 = sha1($issue);
-                if (in_array($sha1, $hides)) continue;
-
-                $res[$sha1] = [
-                    'what' => 'Notice',
-                    'issue' => trim($issue),
-                    'row' => trim($row),
-                ];
-            }
-
-            // TCA field
-            if (str_contains($row, 'The TCA field'))
-            {
-                $t = explode('.', $row);
-                $hash = sha1(trim($t[array_key_last($t)]));
-                if (!in_array($hash, $hides))
-                $res[sha1(trim($t[array_key_last($t)]))] = [
-                    'what' => 'TCA field',
-                    'issue' => trim($t[0]),
-                    'row' => trim($row),
-                ];
-            }
-
-            // TCA property
-            if (str_contains($row, 'The TCA property'))
-            {
-                $t = explode('.', $row);
-                $hash = sha1(trim($t[array_key_last($t)]));
-                if (!in_array($hash, $hides))
-                $res[sha1(trim($t[array_key_last($t)]))] = [
-                    'what' => 'TCA property',
-                    'issue' => trim($t[0]),
-                    'row' => trim($row),
-                ];
-            }
-
+    public function hide(string $hash): void
+    {
+        if (!preg_match('/^[0-9a-f]{40}$/', $hash)) {
+            return;
         }
-
-        return $res;
-    }
-
-    public static function deleteLog(string $logFile): bool
-    {
-        return @is_file(Environment::getProjectPath() . '/var/log/' . $logFile) && @unlink(Environment::getProjectPath() . '/var/log/' . $logFile);
-    }
-
-    public static function hide(string $hash)
-    {
-        $extensionConfiguration = GeneralUtility::makeInstance(ExtensionConfiguration::class);
-        $extConf = $extensionConfiguration->get('sysinfo');
-
-        // read ExtConf to array
-        $hides = explode(',', $extConf['hideDeprecations']);
-
-        // add hash to ExtConf
+        $hides = $this->getHides();
         $hides[] = $hash;
-        if (empty($hides[0])) unset($hides[0]);
-
-        // write back ExtConf
-        $extConf['hideDeprecations'] = implode(',', $hides);
-        $extensionConfiguration->set('sysinfo', $extConf);
+        $this->writeHides(array_unique($hides));
     }
 
-    public static function getHides(): array
+    public function clearHides(): void
     {
-        $extensionConfiguration = GeneralUtility::makeInstance(ExtensionConfiguration::class);
-        $extConf = $extensionConfiguration->get('sysinfo');
-
-        // read ExtConf to array
-        $hides = explode(',', $extConf['hideDeprecations']);
-        if (empty($hides[0])) unset($hides[0]);
-        return $hides;
+        $this->writeHides([]);
     }
 
-    public static function clearHide()
+    /**
+     * @return list<string>
+     */
+    private function getLogFiles(): array
     {
-        $extensionConfiguration = GeneralUtility::makeInstance(ExtensionConfiguration::class);
-        $extConf = $extensionConfiguration->get('sysinfo');
-
-        // write back ExtConf
-        $extConf['hideDeprecations'] = '';
-        $extensionConfiguration->set('sysinfo', $extConf);
+        $files = array_values(array_filter(
+            array_map('basename', glob($this->getLogPath() . 'typo3_deprecations_*.log') ?: []),
+            static fn(string $file): bool => (bool)preg_match(self::FILE_PATTERN, $file)
+        ));
+        sort($files);
+        return $files;
     }
 
+    private function resolveLogFile(string $logFile): ?string
+    {
+        if (!preg_match(self::FILE_PATTERN, $logFile)) {
+            return null;
+        }
+        $path = $this->getLogPath() . $logFile;
+        return is_file($path) ? $path : null;
+    }
+
+    private function getLogPath(): string
+    {
+        return Environment::getVarPath() . '/log/';
+    }
+
+    /**
+     * @return array<string, array{what: string, issue: string, row: string}>
+     */
+    private function parse(string $path): array
+    {
+        $hides = array_flip($this->getHides());
+        $result = [];
+        foreach (file($path) ?: [] as $row) {
+            if (str_contains($row, 'Automatic TCA migration done during bootstrap')) {
+                continue;
+            }
+            $entry = null;
+            if (str_contains($row, '[NOTICE]') && str_contains($row, 'TYPO3 Deprecation Notice:')) {
+                $issue = trim(substr($row, strpos($row, 'TYPO3 Deprecation Notice:') + 26));
+                $entry = [sha1($issue), 'Notice', $issue];
+            } elseif (str_contains($row, 'The TCA field') || str_contains($row, 'The TCA property')) {
+                $parts = explode('.', $row);
+                $entry = [
+                    sha1(trim($parts[array_key_last($parts)])),
+                    str_contains($row, 'The TCA field') ? 'TCA field' : 'TCA property',
+                    trim($parts[0]),
+                ];
+            }
+            if ($entry !== null && !isset($hides[$entry[0]])) {
+                $result[$entry[0]] = ['what' => $entry[1], 'issue' => $entry[2], 'row' => trim($row)];
+            }
+        }
+        return $result;
+    }
+
+    /**
+     * @return list<string>
+     */
+    private function getHides(): array
+    {
+        try {
+            $value = (string)($this->extensionConfiguration->get('sysinfo', 'hideDeprecations') ?? '');
+        } catch (\Throwable) {
+            $value = '';
+        }
+        return GeneralUtility::trimExplode(',', $value, true);
+    }
+
+    /**
+     * @param array<string> $hides
+     */
+    private function writeHides(array $hides): void
+    {
+        $configuration = $this->extensionConfiguration->get('sysinfo');
+        $configuration['hideDeprecations'] = implode(',', $hides);
+        $this->extensionConfiguration->set('sysinfo', $configuration);
+    }
 }

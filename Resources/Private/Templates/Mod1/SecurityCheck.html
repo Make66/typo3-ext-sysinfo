@@ -1,179 +1,99 @@
-<html
-    xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
-    xmlns:be="http://typo3.org/ns/TYPO3/CMS/Backend/ViewHelpers"
-    xmlns:tt="http://typo3.org/ns/Taketool/Sysinfo/ViewHelpers"
-    xmlns:core="http://typo3.org/ns/TYPO3/CMS/Core/ViewHelpers"
-    data-namespace-typo3-fluid="true">
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      xmlns:core="http://typo3.org/ns/TYPO3/CMS/Core/ViewHelpers"
+      data-namespace-typo3-fluid="true">
 
 <f:layout name="Module"/>
 
 <f:section name="Content">
-  <h1>Security Check</h1>
-  <h3 >Items in red need your attention!</h3>
+    <h1><f:translate key="security.title"/></h1>
+    <p><f:translate key="security.intro"/></p>
 
-  <ol>
-    <li><h4>fileDenyPattern altered</h4>
-      <f:if condition="{isFileDenyPatternAltered}">
-        <f:then>
-          <span style="color: red">$TYPO3_CONF_VARS['BE']['fileDenyPattern'] has been altered!<br/></span>
+    <ol>
+        <li>
+            <h4>$GLOBALS['TYPO3_CONF_VARS']['SYS']['trustedHostsPattern']</h4>
+            <f:if condition="{trustedHostsPattern}">
+                <f:then><code>{trustedHostsPattern}</code></f:then>
+                <f:else><span class="text-danger"><f:translate key="security.trustedHosts.empty"/></span></f:else>
+            </f:if>
+            <f:if condition="{trustedHostsPatternDisabled}"><span class="text-danger"><f:translate key="security.trustedHosts.disabled"/></span></f:if>
+            <f:if condition="{trustedHostsPatternIsDefault}"><f:translate key="security.trustedHosts.default"/></f:if>
+        </li>
 
-          <f:if condition="{isFileDenyPatternEmpty}">
-            <f:then>
-              <span style="color: red">Setting is empty but should be {fileDenyPatternDefault}. Add setting to LocalConfiguration.php</span>
-            </f:then>
-            <f:else>
-              <span style="color: red">Setting has been altered to <strong>{fileDenyPattern}</strong><br/>
-                Setting originally should be <strong>{fileDenyPatternDefault}</strong><br/>Change setting in LocalConfiguration.php</span>
-            </f:else>
-          </f:if>
+        <li>
+            <h4><f:translate key="security.index.title"/></h4>
+            <f:if condition="{isComposerMode}">
+                <f:then>
+                    <f:if condition="{indexPhpUnchanged} === null">
+                        <f:then><span class="text-warning"><f:translate key="security.index.noBaseline" arguments="{0: t3version}"/></span></f:then>
+                        <f:else if="{indexPhpUnchanged}"><f:render section="ok"/></f:else>
+                        <f:else>
+                            <span class="text-danger"><f:translate key="security.index.altered"/></span>
+                            <pre><f:render section="file" arguments="{file: indexPhp}"/></pre>
+                        </f:else>
+                    </f:if>
+                </f:then>
+                <f:else>
+                    <f:if condition="{isIndexSymlink}">
+                        <f:then><f:render section="ok"/></f:then>
+                        <f:else><span class="text-danger"><f:translate key="security.index.noSymlink"/></span></f:else>
+                    </f:if>
+                </f:else>
+            </f:if>
+        </li>
 
-        </f:then>
-        <f:else>
-          - Ok<br/>
-        </f:else>
-      </f:if>
-    </li>
+        <li>
+            <h4><f:translate key="security.phpErrors.title"/></h4>
+            <f:if condition="{phpErrors}">
+                <f:then>
+                    <span class="text-danger"><f:translate key="security.phpErrors.found"/></span>
+                    <pre><f:render section="file" arguments="{file: phpErrors}"/></pre>
+                </f:then>
+                <f:else><f:render section="ok"/></f:else>
+            </f:if>
+        </li>
 
-    <li><h4>$TYPO3_CONF_VARS['SYS']['trustedHostsPattern']</h4>
-      <f:if condition="!{trustedHostsPattern}">
-        <f:then><span style="color:red">Warning: no value set!</span></f:then>
-        <f:else>{trustedHostsPattern}</f:else>
-      </f:if>
-      <f:if condition="{trustedHostsPattern_disabled}"><span style="color:red">Warning: hosts pattern check disabled!</span></f:if>
-      <f:if condition="{trustedHostsPattern_isDefault}">(Default: SERVER_NAME)</f:if>
-    </li>
+        <f:render section="fileList" arguments="{title: 'security.webroot.title', found: 'security.webroot.found', files: webrootPhps}"/>
+        <f:render section="fileList" arguments="{title: 'security.typo3temp.title', found: 'security.typo3temp.found', files: typo3tempPhps}"/>
+        <f:if condition="{hasTypo3conf}">
+            <f:render section="fileList" arguments="{title: 'security.typo3conf.title', found: 'security.typo3conf.found', files: typo3confPhps}"/>
+        </f:if>
 
-    <li><h4>/index.php altered</h4>
-      <f:comment>
-        In composer mode: index.php is a file w/ a len of x bytes (todo: should not be apache-writable)
-        In classic mode: index.php must be a symlink (todo: to typo3_src/index.php)
-      </f:comment>
-      <f:if condition="{isComposerMode}">
-        <f:then>
-          <f:if condition="{indexSize} != {indexSize_shouldBe}">
-            <f:then>
-              <span  style="color: red">/index.php seems to be altered</span><br/>
-              {publicPath}/index.php {indexSize} instead of {indexSize_shouldBe} bytes.
-              <pre><f:render section="list1File" arguments="{file:indexPhp}"/></pre>
-            </f:then>
-            <f:else>
-              - Ok<br/>
-            </f:else>
-          </f:if>
-        </f:then>
-        <f:comment>legacy mode</f:comment>
-        <f:else>
-          <f:if condition="{isIndexSymlink}">
-            <f:then>- Ok</f:then>
-            <f:else><span  style="color: red">/index.php is not a symlink</span></f:else>
-          </f:if>
-        </f:else>
-      </f:if>
-    </li>
+        <li>
+            <h4><f:translate key="security.suspicious.title"/></h4>
+            <f:if condition="{suspiciousPhps}">
+                <f:then>
+                    <span class="text-danger"><f:translate key="security.suspicious.found" arguments="{0: '{suspiciousPhps -> f:count()}'}"/></span>
+                    <pre><f:for each="{suspiciousPhps}" as="line"><f:render section="file" arguments="{file: line.file, lnr: line.lnr, code: line.code}"/>
+</f:for></pre>
+                </f:then>
+                <f:else><f:render section="ok"/></f:else>
+            </f:if>
+        </li>
+    </ol>
 
-    <li><h4>existing /php_errors.log</h4>
-      <f:if condition="{isPhpErrors}">
-        <f:then>
-          <span style="color: red">This file should not be there, check content for illegal activities and delete</span>
-          <pre><f:render section="list1File" arguments="{file:phpErrors,short:phpErrors.short}"/></pre>
-        </f:then>
-        <f:else>
-          - Ok<br/>
-        </f:else>
-      </f:if>
-    </li>
-
-    <li><h4>illegal php files on webroot</h4>
-      <f:if condition="{isWebrootPhps}">
-        <f:then>
-          <span style="color: red">These files should not be there, check content for illegal activities and delete</span>
-          <pre><f:for each="{webrootPhps}" as="file"><f:render section="list1File" arguments="{file:file,short:file.short}"/></f:for></pre>
-        </f:then>
-        <f:else>
-          - Ok<br/>
-        </f:else>
-      </f:if>
-    </li>
-
-    <li><h4>illegal files in /typo3temp/</h4>
-      <f:if condition="{isTypo3tempPhps}">
-        <f:then>
-          <span style="color:red;">The following illegal files have been found in /typo3temp/</span><br/>
-          <f:spaceless>
-            <pre><f:for as="file" each="{typo3tempPhps}"><f:render section="list1File" arguments="{file:file,short:file.short}"/></f:for></pre>
-          </f:spaceless>
-        </f:then>
-        <f:else>
-          - Ok<br/>
-        </f:else>
-      </f:if>
-    </li>
-
-    <li><h4>illegal files in /typo3conf/</h4>
-      <f:if condition="{isTypo3confPhps}">
-        <f:then>
-          <span style="color:red;">The following possible illegal files have been found in /typo3conf/  (<f:count subject="{typo3confPhps}" />)</span><br/>
-          <f:spaceless>
-            <pre><f:for as="file" each="{typo3confPhps}"><f:render section="list1File" arguments="{file:file,short:file.short}"/></f:for></pre>
-          </f:spaceless>
-        </f:then>
-        <f:else>
-          - Ok<br/>
-        </f:else>
-      </f:if>
-    </li>
-
-    <f:if condition="!{isComposerMode}">
-    <li><h4>illegal files in /uploads/</h4>
-      <f:if condition="{isTypo3uploadsPhps}">
-        <f:then>
-          <span style="color:red;">The following possible illegal files have been found in /uploads/  (<f:count subject="{uploadsPhps}" />)</span><br/>
-          <f:spaceless>
-            <pre><f:for as="file" each="{uploadsPhps}"><f:render section="list1File" arguments="{file:file,short:file.short}"/></f:for></pre>
-          </f:spaceless>
-        </f:then>
-        <f:else>
-          - Ok<br/>
-        </f:else>
-      </f:if>
-    </li></f:if>
-
-    <li><h4>suspicious files</h4>
-      <f:if condition="{isSuspiciousPhps}">
-        <f:then>
-          <span style="color:red;">The following files contain suspicious code (<f:count subject="{suspiciousPhps}" />)</span><br/>
-          <f:spaceless>
-            <pre><f:for as="line" each="{suspiciousPhps}"><f:render section="list1File" arguments="{file:line.file,lnr:line.lnr,code:line.code,short:line.short}"/></f:for></pre>
-          </f:spaceless>
-        </f:then>
-        <f:else>
-          - Ok<br/>
-        </f:else>
-      </f:if>
-    </li>
-
-  </ol>
-
-  <f:comment>
-    route=%2Fmodule%2Fsystem%2Freports&amp;
-    token=35ea518cb371cacacdc9ca9f6b855a1051d948c4&amp;
-    action=detail&amp;
-    extension=tx_reports&amp;
-    report=status"
-
-    https://test.taketool.net/typo3/%7Bbe:moduleLink(route:'system_reports',arguments:[route:'system_reports',action:'detail',extension:'tx_reports',report:'status'])%7D
-  </f:comment>
-  <f:if condition="{isSystemReports}">
-    <h2>See also:</h2>
-    <ul>
-      <li><a href="{be:moduleLink(route:'system_reports',arguments:{route:'system_reports',action:'detail',extension:'tx_reports',report:'status'})}">Typo3 Security Check</a></li>
-    </ul>
-  </f:if>
+    <f:if condition="{isSystemReports}">
+        <h2><f:translate key="security.seeAlso"/></h2>
+        <ul>
+            <li><f:be.link route="system_reports_status"><f:translate key="security.reports"/></f:be.link></li>
+        </ul>
+    </f:if>
 </f:section>
 
-<f:section name="list1File">
-  {file.stat.mode} <f:format.printf arguments="{1: file.stat.ow_gr}">%-16s</f:format.printf> <f:format.printf arguments="{1: file.stat.size}">%9s</f:format.printf> {file.stat.ctime->f:format.date(format:'M d Y')} <f:link.action title="{lnr}:{code}" action="viewFile" arguments="{file:file.file}">{file.short}</f:link.action>
+<f:section name="fileList">
+    <li>
+        <h4><f:translate key="{title}"/></h4>
+        <f:if condition="{files}">
+            <f:then>
+                <span class="text-danger"><f:translate key="{found}" arguments="{0: '{files -> f:count()}'}"/></span>
+                <pre><f:for each="{files}" as="file"><f:render section="file" arguments="{file: file}"/>
+</f:for></pre>
+            </f:then>
+            <f:else><f:render section="ok"/></f:else>
+        </f:if>
+    </li>
 </f:section>
 
-<f:debug>{_all}</f:debug>
+<f:section name="ok"><span class="text-success"><core:icon identifier="actions-check" size="small"/> <f:translate key="ok"/></span></f:section>
+
+<f:section name="file"><f:if condition="{file.stat}">{file.stat.mode} <f:format.printf arguments="{0: file.stat.ow_gr}">%-16s</f:format.printf> <f:format.printf arguments="{0: file.stat.size}">%9s</f:format.printf> {file.stat.mtime -> f:format.date(format: 'd.m.Y H:i')} </f:if><f:link.action action="viewFile" arguments="{file: file.file}">{file.short}</f:link.action><f:if condition="{lnr}">:{lnr}  {code}</f:if></f:section>
 </html>

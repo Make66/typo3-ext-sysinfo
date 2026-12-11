@@ -1,154 +1,59 @@
-<html xmlns="http://www.w3.org/1999/xhtml" lang="en"
-      xmlns:v="http://typo3.org/ns/FluidTYPO3/Vhs/ViewHelpers"
-      xmlns:f="http://typo3.org/ns/TYPO3/Fluid/ViewHelpers"
-      xmlns:core="http://typo3.org/ns/TYPO3/CMS/Core/ViewHelpers" data-namespace-typo3-fluid="true">
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      xmlns:core="http://typo3.org/ns/TYPO3/CMS/Core/ViewHelpers"
+      data-namespace-typo3-fluid="true">
 
 <f:layout name="Module"/>
 
 <f:section name="Content">
+    <h1><f:translate key="plugins.title"/></h1>
+    <p><f:translate key="plugins.intro"/></p>
 
-  <h1>Plugin Info</h1>
-  <p>This tool finds all plugins that have a "CType" or "list_type" entry in table tt_content.</p>
-
-  <f:if condition="{type}">
-    <f:then>
-      <h2>Plugin "{type}" found here:</h2>
-      <table class="table">
-        <tr>
-          <th>d|h uid</th>
-          <th>d|h pid</th>
-          <th>siteroot</th>
-          <th>rootline</th>
-        </tr>
-        <f:for each="{pages4PluginType}" as="plugin">
-          <tr>
-            <td>
-              <f:if condition="{plugin.cDeleted}">
-                <f:then>
-                  <core:icon identifier="apps-pagetree-drag-place-denied" size="small"/>
-                </f:then>
-                <f:else>
-                  <core:icon identifier="apps-pagetree-page-default" size="small"/>
-                </f:else>
-              </f:if>
-              <f:if condition="{plugin.cHidden}">
-                <f:then>
-                  <core:icon identifier="apps-pagetree-drag-place-denied" size="small"/>
-                </f:then>
-                <f:else>
-                  <core:icon identifier="apps-pagetree-page-default" size="small"/>
-                </f:else>
-              </f:if>
-              {plugin.uid}
-            </td>
-
-            <f:comment>{f:if condition({plugin.hidden then:'apps-pagetree-page-default', else:'apps-pagetree-drag-place-denied
-              ')}
-            </f:comment>
-
-            <td>
-              <f:if condition="{plugin.pDeleted}">
-                <f:then>
-                  <core:icon identifier="apps-pagetree-drag-place-denied" size="small"/>
-                </f:then>
-                <f:else>
-                  <core:icon identifier="apps-pagetree-page-default" size="small"/>
-                </f:else>
-              </f:if>
-              <f:if condition="{plugin.pHidden}">
-                <f:then>
-                  <core:icon identifier="apps-pagetree-drag-place-denied" size="small"/>
-                </f:then>
-                <f:else>
-                  <core:icon identifier="apps-pagetree-page-default" size="small"/>
-                </f:else>
-              </f:if>
-              {plugin.pid}
-            </td>
-
-            <td>{plugin.siteroot}</td>
-            <td>
-              <f:be.link parameters="{id: plugin.pid}" route="web_layout">/{plugin.rootline}</f:be.link>
-            </td>
-          </tr>
-        </f:for>
-
-        <f:for as="plugin" each="{pages4ContentType}">
-          <tr id="">
-            <td>
-              <f:if condition="{plugin.cDeleted}">
-                <f:then>
-                  <core:icon identifier="apps-pagetree-drag-place-denied" size="small"/>
-                </f:then>
-                <f:else>
-                  <core:icon identifier="apps-pagetree-page-default" size="small"/>
-                </f:else>
-              </f:if>
-              <f:if condition="{plugin.cHidden}">
-                <f:then>
-                  <core:icon identifier="apps-pagetree-drag-place-denied" size="small"/>
-                </f:then>
-                <f:else>
-                  <core:icon identifier="apps-pagetree-page-default" size="small"/>
-                </f:else>
-              </f:if>
-              {plugin.uid}</td>
-            <td>
-              <f:if condition="{plugin.pDeleted}">
-                <f:then>
-                  <core:icon identifier="apps-pagetree-drag-place-denied" size="small"/>
-                </f:then>
-                <f:else>
-                  <core:icon identifier="apps-pagetree-page-default" size="small"/>
-                </f:else>
-              </f:if>
-              <f:if condition="{plugin.pHidden}">
-                <f:then>
-                  <core:icon identifier="apps-pagetree-drag-place-denied" size="small"/>
-                </f:then>
-                <f:else>
-                  <core:icon identifier="apps-pagetree-page-default" size="small"/>
-                </f:else>
-              </f:if>{plugin.pid}</td>
-            <td>{plugin.siteroot}</td>
-            <td>
-              <f:be.link parameters="{id: plugin.pid}" route="web_layout">{plugin.rootline}</f:be.link>
-            </td>
-          </tr>
-        </f:for>
-      </table>
-      <br>
-      <f:link.action action="plugins" class="btn btn-default">Back</f:link.action>
-    </f:then>
-
-    <f:else>
-      <h2>Select one PluginType to continue</h2>
-      <f:if condition="{pluginTypes->f:count()} >0">
+    <f:if condition="{type}">
         <f:then>
-          <f:for as="pT" each="{pluginTypes}">
-            <f:link.action action="plugins" arguments="{type:pT.list_type}">{pT.list_type} ({pT.cnt})</f:link.action>
-            <br>
-          </f:for>
+            <h2><f:translate key="plugins.usages" arguments="{0: type, 1: '{usages -> f:count()}'}"/></h2>
+            <table class="table table-sm table-striped">
+                <thead>
+                <tr>
+                    <th><f:translate key="col.uid"/></th>
+                    <th><f:translate key="col.pid"/></th>
+                    <th><f:translate key="col.siteroot"/></th>
+                    <th><f:translate key="col.rootline"/></th>
+                </tr>
+                </thead>
+                <tbody>
+                <f:for each="{usages}" as="usage">
+                    <tr>
+                        <td><f:render section="state" arguments="{hidden: usage.cHidden, deleted: usage.cDeleted}"/> {usage.uid}</td>
+                        <td><f:render section="state" arguments="{hidden: usage.pHidden, deleted: usage.pDeleted}"/> {usage.pid}</td>
+                        <td>{usage.siteroot}</td>
+                        <td><f:be.link route="web_layout" parameters="{id: usage.pid}">/{usage.rootline}</f:be.link></td>
+                    </tr>
+                </f:for>
+                </tbody>
+            </table>
+            <f:link.action action="plugins" class="btn btn-default"><f:translate key="back"/></f:link.action>
         </f:then>
         <f:else>
-          There are no Plugin Types.
+            <h2><f:translate key="plugins.select"/></h2>
+            <f:if condition="{contentTypes}">
+                <f:then>
+                    <ul class="list-unstyled">
+                        <f:for each="{contentTypes}" as="contentType">
+                            <li><f:link.action action="plugins" arguments="{type: contentType.CType}">{contentType.CType}</f:link.action> ({contentType.cnt})</li>
+                        </f:for>
+                    </ul>
+                </f:then>
+                <f:else><p><f:translate key="plugins.none"/></p></f:else>
+            </f:if>
         </f:else>
-      </f:if>
-      <h2>Select one ContentType to continue</h2>
-      <f:if condition="{contentTypes->f:count()} >0">
-        <f:then>
-          <f:for as="cT" each="{contentTypes}">
-            <f:link.action action="plugins" arguments="{type:cT.CType}">{cT.CType} ({cT.cnt})</f:link.action>
-            <br>
-          </f:for>
-        </f:then>
-        <f:else>
-          There are no Content Types.
-        </f:else>
-      </f:if>
+    </f:if>
+</f:section>
 
-    </f:else>
-  </f:if>
-
+<f:section name="state">
+    <f:if condition="{deleted}">
+        <f:then><core:icon identifier="actions-delete" size="small" title="{f:translate(key: 'state.deleted')}"/></f:then>
+        <f:else if="{hidden}"><core:icon identifier="actions-eye-slash" size="small" title="{f:translate(key: 'state.hidden')}"/></f:else>
+        <f:else><core:icon identifier="actions-eye" size="small" title="{f:translate(key: 'state.visible')}"/></f:else>
+    </f:if>
 </f:section>
 </html>

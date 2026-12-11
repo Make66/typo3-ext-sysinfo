@@ -1,0 +1,700 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" target-language="de" datatype="plaintext" original="EXT:sysinfo/Resources/Private/Language/locallang.xlf" product-name="sysinfo">
+        <header/>
+        <body>
+            <trans-unit id="button.index" resname="button.index">
+                <source>Home</source>
+                <target state="translated">Start</target>
+            </trans-unit>
+            <trans-unit id="button.user" resname="button.user">
+                <source>Users</source>
+                <target state="translated">Benutzer</target>
+            </trans-unit>
+            <trans-unit id="button.flexform" resname="button.flexform">
+                <source>Flexform</source>
+                <target state="translated">Flexform</target>
+            </trans-unit>
+            <trans-unit id="button.deprecation" resname="button.deprecation">
+                <source>Deprecations</source>
+                <target state="translated">Deprecations</target>
+            </trans-unit>
+            <trans-unit id="button.fileCheck" resname="button.fileCheck">
+                <source>File check</source>
+                <target state="translated">Dateiprüfung</target>
+            </trans-unit>
+            <trans-unit id="button.tenantCheck" resname="button.tenantCheck">
+                <source>Tenant check</source>
+                <target state="translated">Mandantenprüfung</target>
+            </trans-unit>
+            <trans-unit id="button.syslog" resname="button.syslog">
+                <source>Syslog</source>
+                <target state="translated">Syslog</target>
+            </trans-unit>
+            <trans-unit id="button.securityCheck" resname="button.securityCheck">
+                <source>Security check</source>
+                <target state="translated">Sicherheitsprüfung</target>
+            </trans-unit>
+            <trans-unit id="button.shaOne" resname="button.shaOne">
+                <source>TYPO3 SHA1</source>
+                <target state="translated">TYPO3 SHA1</target>
+            </trans-unit>
+            <trans-unit id="button.plugins" resname="button.plugins">
+                <source>Plugins</source>
+                <target state="translated">Plugins</target>
+            </trans-unit>
+            <trans-unit id="button.rootTemplates" resname="button.rootTemplates">
+                <source>Templates</source>
+                <target state="translated">Templates</target>
+            </trans-unit>
+            <trans-unit id="button.checkDomains" resname="button.checkDomains">
+                <source>Site health</source>
+                <target state="translated">Site-Gesundheit</target>
+            </trans-unit>
+            <trans-unit id="index.title" resname="index.title">
+                <source>EXT:sysinfo</source>
+                <target state="translated">EXT:sysinfo</target>
+            </trans-unit>
+            <trans-unit id="index.intro" resname="index.intro">
+                <source>Please select a check.</source>
+                <target state="translated">Bitte wählen Sie eine Prüfung.</target>
+            </trans-unit>
+            <trans-unit id="index.user" resname="index.user">
+                <source>Backend groups with their subgroups and users</source>
+                <target state="translated">Backend-Gruppen mit ihren Untergruppen und Benutzern</target>
+            </trans-unit>
+            <trans-unit id="index.flexform" resname="index.flexform">
+                <source>Migration relevant values from tt_content.pi_flexform</source>
+                <target state="translated">Migrationsrelevante Werte aus tt_content.pi_flexform</target>
+            </trans-unit>
+            <trans-unit id="index.deprecation" resname="index.deprecation">
+                <source>Deprecation log, each message only once</source>
+                <target state="translated">Deprecation-Log, jede Meldung nur einmal</target>
+            </trans-unit>
+            <trans-unit id="index.fileCheck" resname="index.fileCheck">
+                <source>Files in FAL missing in the file system, files in the file system without FAL record (may take a while on large installations)</source>
+                <target state="translated">Dateien im FAL, die im Dateisystem fehlen, und Dateien ohne FAL-Datensatz (kann bei großen Installationen dauern)</target>
+            </trans-unit>
+            <trans-unit id="index.tenantCheck" resname="index.tenantCheck">
+                <source>Files in fileadmin/templates/&lt;tenant&gt;/ and fileadmin/kunden/&lt;tenant&gt;/ that are used on pages of another site</source>
+                <target state="translated">Dateien in fileadmin/templates/&lt;mandant&gt;/ und fileadmin/kunden/&lt;mandant&gt;/, die auf Seiten einer anderen Site verwendet werden</target>
+            </trans-unit>
+            <trans-unit id="index.syslog" resname="index.syslog">
+                <source>The most frequent sys_log entries per type</source>
+                <target state="translated">Die häufigsten sys_log-Einträge je Typ</target>
+            </trans-unit>
+            <trans-unit id="index.securityCheck" resname="index.securityCheck">
+                <source>Checks the public directory for suspicious files and settings</source>
+                <target state="translated">Prüft das öffentliche Verzeichnis auf verdächtige Dateien und Einstellungen</target>
+            </trans-unit>
+            <trans-unit id="index.shaOne" resname="index.shaOne">
+                <source>Compares the installed core files with the SHA1 baseline of this TYPO3 version</source>
+                <target state="translated">Vergleicht die installierten Core-Dateien mit der SHA1-Referenz dieser TYPO3-Version</target>
+            </trans-unit>
+            <trans-unit id="index.plugins" resname="index.plugins">
+                <source>Content types (CType) in use and where they are used</source>
+                <target state="translated">Verwendete Inhaltstypen (CType) und wo sie vorkommen</target>
+            </trans-unit>
+            <trans-unit id="index.rootTemplates" resname="index.rootTemplates">
+                <source>Root or all TypoScript records</source>
+                <target state="translated">Root- oder alle TypoScript-Datensätze</target>
+            </trans-unit>
+            <trans-unit id="index.checkDomains" resname="index.checkDomains">
+                <source>Checks robots.txt, sitemap.xml, icons, security.txt, llms.txt, 404 handling and legal pages of every site (takes a while with many sites)</source>
+                <target state="translated">Prüft robots.txt, sitemap.xml, Icons, security.txt, llms.txt, 404-Behandlung und Pflichtseiten jeder Site (dauert bei vielen Sites)</target>
+            </trans-unit>
+            <trans-unit id="back" resname="back">
+                <source>Back</source>
+                <target state="translated">Zurück</target>
+            </trans-unit>
+            <trans-unit id="cancel" resname="cancel">
+                <source>Cancel</source>
+                <target state="translated">Abbrechen</target>
+            </trans-unit>
+            <trans-unit id="delete" resname="delete">
+                <source>Delete</source>
+                <target state="translated">Löschen</target>
+            </trans-unit>
+            <trans-unit id="show" resname="show">
+                <source>Show</source>
+                <target state="translated">Anzeigen</target>
+            </trans-unit>
+            <trans-unit id="ok" resname="ok">
+                <source>OK</source>
+                <target state="translated">OK</target>
+            </trans-unit>
+            <trans-unit id="none" resname="none">
+                <source>None found.</source>
+                <target state="translated">Nichts gefunden.</target>
+            </trans-unit>
+            <trans-unit id="col.uid" resname="col.uid">
+                <source>UID</source>
+                <target state="translated">UID</target>
+            </trans-unit>
+            <trans-unit id="col.pid" resname="col.pid">
+                <source>Page ID</source>
+                <target state="translated">Seiten-ID</target>
+            </trans-unit>
+            <trans-unit id="col.page" resname="col.page">
+                <source>Page</source>
+                <target state="translated">Seite</target>
+            </trans-unit>
+            <trans-unit id="col.title" resname="col.title">
+                <source>Title</source>
+                <target state="translated">Titel</target>
+            </trans-unit>
+            <trans-unit id="col.description" resname="col.description">
+                <source>Description</source>
+                <target state="translated">Beschreibung</target>
+            </trans-unit>
+            <trans-unit id="col.header" resname="col.header">
+                <source>Header</source>
+                <target state="translated">Überschrift</target>
+            </trans-unit>
+            <trans-unit id="col.site" resname="col.site">
+                <source>Site</source>
+                <target state="translated">Site</target>
+            </trans-unit>
+            <trans-unit id="col.siteroot" resname="col.siteroot">
+                <source>Site root</source>
+                <target state="translated">Site-Root</target>
+            </trans-unit>
+            <trans-unit id="col.rootline" resname="col.rootline">
+                <source>Rootline</source>
+                <target state="translated">Rootline</target>
+            </trans-unit>
+            <trans-unit id="state.hidden" resname="state.hidden">
+                <source>Hidden</source>
+                <target state="translated">Versteckt</target>
+            </trans-unit>
+            <trans-unit id="state.deleted" resname="state.deleted">
+                <source>Deleted</source>
+                <target state="translated">Gelöscht</target>
+            </trans-unit>
+            <trans-unit id="state.visible" resname="state.visible">
+                <source>Visible</source>
+                <target state="translated">Sichtbar</target>
+            </trans-unit>
+            <trans-unit id="user.title" resname="user.title">
+                <source>Groups and users</source>
+                <target state="translated">Gruppen und Benutzer</target>
+            </trans-unit>
+            <trans-unit id="user.intro" resname="user.intro">
+                <source>Every backend group with its users, followed by its subgroups.</source>
+                <target state="translated">Jede Backend-Gruppe mit ihren Benutzern, darunter ihre Untergruppen.</target>
+            </trans-unit>
+            <trans-unit id="user.admin" resname="user.admin">
+                <source>admin</source>
+                <target state="translated">Admin</target>
+            </trans-unit>
+            <trans-unit id="user.selfReference" resname="user.selfReference">
+                <source>Group references itself as subgroup</source>
+                <target state="translated">Gruppe verweist auf sich selbst als Untergruppe</target>
+            </trans-unit>
+            <trans-unit id="user.maxDepth" resname="user.maxDepth">
+                <source>Maximum nesting depth reached</source>
+                <target state="translated">Maximale Verschachtelungstiefe erreicht</target>
+            </trans-unit>
+            <trans-unit id="flexform.title" resname="flexform.title">
+                <source>Flexform insight</source>
+                <target state="translated">Flexform-Einblick</target>
+            </trans-unit>
+            <trans-unit id="flexform.intro" resname="flexform.intro">
+                <source>Choose one of the content types configured in the extension configuration:</source>
+                <target state="translated">Wählen Sie einen der in der Extension-Konfiguration hinterlegten Inhaltstypen:</target>
+            </trans-unit>
+            <trans-unit id="flexform.notConfigured" resname="flexform.notConfigured">
+                <source>No content types configured. Set ffCTypes (and ffPrefix) in the extension configuration of sysinfo.</source>
+                <target state="translated">Keine Inhaltstypen konfiguriert. Bitte ffCTypes (und ffPrefix) in der Extension-Konfiguration von sysinfo setzen.</target>
+            </trans-unit>
+            <trans-unit id="flexform.listing" resname="flexform.listing">
+                <source>%1$s: %2$s records</source>
+                <target state="translated">%1$s: %2$s Datensätze</target>
+            </trans-unit>
+            <trans-unit id="flexform.values" resname="flexform.values">
+                <source>Values</source>
+                <target state="translated">Werte</target>
+            </trans-unit>
+            <trans-unit id="flexform.noFlexform" resname="flexform.noFlexform">
+                <source>no flexform</source>
+                <target state="translated">kein Flexform</target>
+            </trans-unit>
+            <trans-unit id="flexform.noData" resname="flexform.noData">
+                <source>No records for content type "%s".</source>
+                <target state="translated">Keine Datensätze für Inhaltstyp „%s“.</target>
+            </trans-unit>
+            <trans-unit id="deprecation.title" resname="deprecation.title">
+                <source>Deprecations</source>
+                <target state="translated">Deprecations</target>
+            </trans-unit>
+            <trans-unit id="deprecation.noFile" resname="deprecation.noFile">
+                <source>No deprecation log file found in var/log/.</source>
+                <target state="translated">Keine Deprecation-Logdatei in var/log/ gefunden.</target>
+            </trans-unit>
+            <trans-unit id="deprecation.chooseFile" resname="deprecation.chooseFile">
+                <source>There is more than one log file. Please choose one:</source>
+                <target state="translated">Es gibt mehrere Logdateien. Bitte wählen Sie eine:</target>
+            </trans-unit>
+            <trans-unit id="deprecation.clearHide" resname="deprecation.clearHide">
+                <source>Show hidden again (%d)</source>
+                <target state="translated">Ausgeblendete wieder anzeigen (%d)</target>
+            </trans-unit>
+            <trans-unit id="deprecation.delete" resname="deprecation.delete">
+                <source>Delete log file</source>
+                <target state="translated">Logdatei löschen</target>
+            </trans-unit>
+            <trans-unit id="deprecation.hide" resname="deprecation.hide">
+                <source>Hide this message</source>
+                <target state="translated">Diese Meldung ausblenden</target>
+            </trans-unit>
+            <trans-unit id="deprecation.summary" resname="deprecation.summary">
+                <source>%1$s: %2$s different messages</source>
+                <target state="translated">%1$s: %2$s verschiedene Meldungen</target>
+            </trans-unit>
+            <trans-unit id="deprecation.what" resname="deprecation.what">
+                <source>Type</source>
+                <target state="translated">Art</target>
+            </trans-unit>
+            <trans-unit id="deprecation.issue" resname="deprecation.issue">
+                <source>Issue</source>
+                <target state="translated">Thema</target>
+            </trans-unit>
+            <trans-unit id="deprecation.message" resname="deprecation.message">
+                <source>Message</source>
+                <target state="translated">Meldung</target>
+            </trans-unit>
+            <trans-unit id="deprecation.deleted" resname="deprecation.deleted">
+                <source>Log file %s deleted.</source>
+                <target state="translated">Logdatei %s gelöscht.</target>
+            </trans-unit>
+            <trans-unit id="deprecation.notDeleted" resname="deprecation.notDeleted">
+                <source>Log file %s could not be deleted.</source>
+                <target state="translated">Logdatei %s konnte nicht gelöscht werden.</target>
+            </trans-unit>
+            <trans-unit id="fileCheck.title" resname="fileCheck.title">
+                <source>File check</source>
+                <target state="translated">Dateiprüfung</target>
+            </trans-unit>
+            <trans-unit id="fileCheck.intro" resname="fileCheck.intro">
+                <source>%1$s files in sys_file, local storages: %2$s</source>
+                <target state="translated">%1$s Dateien in sys_file, lokale Speicher: %2$s</target>
+            </trans-unit>
+            <trans-unit id="fileCheck.excludes" resname="fileCheck.excludes">
+                <source>Excluded paths (extension configuration fileCheckExcludes):</source>
+                <target state="translated">Ausgeschlossene Pfade (Extension-Konfiguration fileCheckExcludes):</target>
+            </trans-unit>
+            <trans-unit id="fileCheck.missing" resname="fileCheck.missing">
+                <source>%d files in FAL but missing in the file system, per directory</source>
+                <target state="translated">%d Dateien im FAL, die im Dateisystem fehlen, je Verzeichnis</target>
+            </trans-unit>
+            <trans-unit id="fileCheck.excessive" resname="fileCheck.excessive">
+                <source>%d files in the file system without FAL record, per directory</source>
+                <target state="translated">%d Dateien im Dateisystem ohne FAL-Datensatz, je Verzeichnis</target>
+            </trans-unit>
+            <trans-unit id="fileCheck.referenced" resname="fileCheck.referenced">
+                <source>%d directories with referenced files (sys_file_reference)</source>
+                <target state="translated">%d Verzeichnisse mit referenzierten Dateien (sys_file_reference)</target>
+            </trans-unit>
+            <trans-unit id="fileCheck.cli.missing" resname="fileCheck.cli.missing">
+                <source>Clean up on the command line: deletes the FAL records of the missing files and marks their file references deleted. The command lists the files first and asks for confirmation (--dry-run only lists, --force skips the question). Copy the command of a single directory from the table below.</source>
+                <target state="translated">Bereinigung auf der Kommandozeile: löscht die FAL-Datensätze der fehlenden Dateien und markiert ihre Dateireferenzen als gelöscht. Der Befehl listet die Dateien zuerst auf und fragt nach (--dry-run listet nur, --force fragt nicht). Den Befehl für ein einzelnes Verzeichnis aus der Tabelle unten kopieren.</target>
+            </trans-unit>
+            <trans-unit id="fileCheck.cli.excessive" resname="fileCheck.cli.excessive">
+                <source>Index on the command line: creates FAL records for these files. The command lists the files first and asks for confirmation (--dry-run only lists, --force skips the question). Files that are not needed should be deleted instead.</source>
+                <target state="translated">Indizieren auf der Kommandozeile: legt FAL-Datensätze für diese Dateien an. Der Befehl listet die Dateien zuerst auf und fragt nach (--dry-run listet nur, --force fragt nicht). Nicht benötigte Dateien besser löschen.</target>
+            </trans-unit>
+            <trans-unit id="fileCheck.cli.copy" resname="fileCheck.cli.copy">
+                <source>Copy command</source>
+                <target state="translated">Befehl kopieren</target>
+            </trans-unit>
+            <trans-unit id="fileCheck.directory" resname="fileCheck.directory">
+                <source>Directory</source>
+                <target state="translated">Verzeichnis</target>
+            </trans-unit>
+            <trans-unit id="fileCheck.files" resname="fileCheck.files">
+                <source>Files</source>
+                <target state="translated">Dateien</target>
+            </trans-unit>
+            <trans-unit id="fileCheck.references" resname="fileCheck.references">
+                <source>File references</source>
+                <target state="translated">Dateireferenzen</target>
+            </trans-unit>
+            <trans-unit id="syslog.title" resname="syslog.title">
+                <source>Syslog</source>
+                <target state="translated">Syslog</target>
+            </trans-unit>
+            <trans-unit id="syslog.intro" resname="syslog.intro">
+                <source>Read the latest %d entries of sys_log. For more detailed error management see the System &gt; Log module.</source>
+                <target state="translated">Die letzten %d Einträge aus sys_log wurden gelesen. Ausführlicher geht es im Modul System &gt; Log.</target>
+            </trans-unit>
+            <trans-unit id="syslog.count" resname="syslog.count">
+                <source>Count</source>
+                <target state="translated">Anzahl</target>
+            </trans-unit>
+            <trans-unit id="syslog.type" resname="syslog.type">
+                <source>Type</source>
+                <target state="translated">Typ</target>
+            </trans-unit>
+            <trans-unit id="syslog.type.0" resname="syslog.type.0">
+                <source>0: message, a notice of an action that happened</source>
+                <target state="translated">0: Meldung, Hinweis auf eine ausgeführte Aktion</target>
+            </trans-unit>
+            <trans-unit id="syslog.type.1" resname="syslog.type.1">
+                <source>1: error, typically a permission problem of a user</source>
+                <target state="translated">1: Fehler, meist ein Berechtigungsproblem eines Benutzers</target>
+            </trans-unit>
+            <trans-unit id="syslog.type.2" resname="syslog.type.2">
+                <source>2: system error, should not happen for technical reasons</source>
+                <target state="translated">2: Systemfehler, sollte aus technischen Gründen nicht auftreten</target>
+            </trans-unit>
+            <trans-unit id="syslog.type.3" resname="syslog.type.3">
+                <source>3: security notice, like login failures</source>
+                <target state="translated">3: Sicherheitshinweis, z. B. fehlgeschlagene Logins</target>
+            </trans-unit>
+            <trans-unit id="syslog.type.4" resname="syslog.type.4">
+                <source>4: warning</source>
+                <target state="translated">4: Warnung</target>
+            </trans-unit>
+            <trans-unit id="syslog.deleteType" resname="syslog.deleteType">
+                <source>Delete all entries of the selected type</source>
+                <target state="translated">Alle Einträge des gewählten Typs löschen</target>
+            </trans-unit>
+            <trans-unit id="syslog.top" resname="syslog.top">
+                <source>Top %1$d: %2$s</source>
+                <target state="translated">Top %1$d: %2$s</target>
+            </trans-unit>
+            <trans-unit id="syslog.total" resname="syslog.total">
+                <source>%1$d entries of this type, %2$d of them in this list</source>
+                <target state="translated">%1$d Einträge dieses Typs, davon %2$d in dieser Liste</target>
+            </trans-unit>
+            <trans-unit id="syslog.last" resname="syslog.last">
+                <source>Last occurrence</source>
+                <target state="translated">Zuletzt</target>
+            </trans-unit>
+            <trans-unit id="syslog.none" resname="syslog.none">
+                <source>No entries of this type.</source>
+                <target state="translated">Keine Einträge dieses Typs.</target>
+            </trans-unit>
+            <trans-unit id="syslog.deleted" resname="syslog.deleted">
+                <source>%d entries deleted.</source>
+                <target state="translated">%d Einträge gelöscht.</target>
+            </trans-unit>
+            <trans-unit id="security.title" resname="security.title">
+                <source>Security check</source>
+                <target state="translated">Sicherheitsprüfung</target>
+            </trans-unit>
+            <trans-unit id="security.intro" resname="security.intro">
+                <source>Items in red need your attention.</source>
+                <target state="translated">Rot markierte Punkte erfordern Ihre Aufmerksamkeit.</target>
+            </trans-unit>
+            <trans-unit id="security.trustedHosts.empty" resname="security.trustedHosts.empty">
+                <source>Warning: no value set!</source>
+                <target state="translated">Warnung: kein Wert gesetzt!</target>
+            </trans-unit>
+            <trans-unit id="security.trustedHosts.disabled" resname="security.trustedHosts.disabled">
+                <source>Warning: the pattern matches any host, the trusted hosts check is effectively disabled!</source>
+                <target state="translated">Warnung: Das Muster passt auf jeden Host, die Prüfung der vertrauenswürdigen Hosts ist faktisch abgeschaltet!</target>
+            </trans-unit>
+            <trans-unit id="security.trustedHosts.default" resname="security.trustedHosts.default">
+                <source>(default: SERVER_NAME)</source>
+                <target state="translated">(Standard: SERVER_NAME)</target>
+            </trans-unit>
+            <trans-unit id="security.index.title" resname="security.index.title">
+                <source>/index.php altered</source>
+                <target state="translated">/index.php verändert</target>
+            </trans-unit>
+            <trans-unit id="security.index.altered" resname="security.index.altered">
+                <source>/index.php differs from the reference install of this TYPO3 version. Check its content.</source>
+                <target state="translated">/index.php weicht von der Referenzinstallation dieser TYPO3-Version ab. Bitte Inhalt prüfen.</target>
+            </trans-unit>
+            <trans-unit id="security.index.noBaseline" resname="security.index.noBaseline">
+                <source>No SHA1 baseline for TYPO3 %s, /index.php cannot be compared.</source>
+                <target state="translated">Keine SHA1-Referenz für TYPO3 %s, /index.php kann nicht verglichen werden.</target>
+            </trans-unit>
+            <trans-unit id="security.index.noSymlink" resname="security.index.noSymlink">
+                <source>/index.php is not a symlink.</source>
+                <target state="translated">/index.php ist kein Symlink.</target>
+            </trans-unit>
+            <trans-unit id="security.phpErrors.title" resname="security.phpErrors.title">
+                <source>/php_errors.log in the public directory</source>
+                <target state="translated">/php_errors.log im öffentlichen Verzeichnis</target>
+            </trans-unit>
+            <trans-unit id="security.phpErrors.found" resname="security.phpErrors.found">
+                <source>This file should not be there. Check its content for illegal activities and delete it.</source>
+                <target state="translated">Diese Datei sollte nicht vorhanden sein. Inhalt auf unerlaubte Aktivitäten prüfen und löschen.</target>
+            </trans-unit>
+            <trans-unit id="security.webroot.title" resname="security.webroot.title">
+                <source>PHP files in the public directory</source>
+                <target state="translated">PHP-Dateien im öffentlichen Verzeichnis</target>
+            </trans-unit>
+            <trans-unit id="security.webroot.found" resname="security.webroot.found">
+                <source>%d files should not be there. Check their content and delete them.</source>
+                <target state="translated">%d Dateien sollten nicht vorhanden sein. Inhalt prüfen und löschen.</target>
+            </trans-unit>
+            <trans-unit id="security.typo3temp.title" resname="security.typo3temp.title">
+                <source>PHP files in /typo3temp/</source>
+                <target state="translated">PHP-Dateien in /typo3temp/</target>
+            </trans-unit>
+            <trans-unit id="security.typo3temp.found" resname="security.typo3temp.found">
+                <source>%d PHP files found in /typo3temp/.</source>
+                <target state="translated">%d PHP-Dateien in /typo3temp/ gefunden.</target>
+            </trans-unit>
+            <trans-unit id="security.typo3conf.title" resname="security.typo3conf.title">
+                <source>Suspicious files in /typo3conf/</source>
+                <target state="translated">Verdächtige Dateien in /typo3conf/</target>
+            </trans-unit>
+            <trans-unit id="security.typo3conf.found" resname="security.typo3conf.found">
+                <source>%d possibly illegal files found in /typo3conf/.</source>
+                <target state="translated">%d möglicherweise unerlaubte Dateien in /typo3conf/ gefunden.</target>
+            </trans-unit>
+            <trans-unit id="security.suspicious.title" resname="security.suspicious.title">
+                <source>Suspicious code</source>
+                <target state="translated">Verdächtiger Code</target>
+            </trans-unit>
+            <trans-unit id="security.suspicious.found" resname="security.suspicious.found">
+                <source>%d lines contain suspicious code (eval, gzinflate, str_rot13, error_reporting(0)).</source>
+                <target state="translated">%d Zeilen enthalten verdächtigen Code (eval, gzinflate, str_rot13, error_reporting(0)).</target>
+            </trans-unit>
+            <trans-unit id="security.seeAlso" resname="security.seeAlso">
+                <source>See also</source>
+                <target state="translated">Siehe auch</target>
+            </trans-unit>
+            <trans-unit id="security.reports" resname="security.reports">
+                <source>Reports: Status report</source>
+                <target state="translated">Berichte: Statusbericht</target>
+            </trans-unit>
+            <trans-unit id="viewFile.title" resname="viewFile.title">
+                <source>View file</source>
+                <target state="translated">Datei ansehen</target>
+            </trans-unit>
+            <trans-unit id="viewFile.notAllowed" resname="viewFile.notAllowed">
+                <source>Only files below the public directory can be viewed or deleted.</source>
+                <target state="translated">Nur Dateien unterhalb des öffentlichen Verzeichnisses können angesehen oder gelöscht werden.</target>
+            </trans-unit>
+            <trans-unit id="viewFile.confirmDelete" resname="viewFile.confirmDelete">
+                <source>Really delete this file? This cannot be undone.</source>
+                <target state="translated">Diese Datei wirklich löschen? Das kann nicht rückgängig gemacht werden.</target>
+            </trans-unit>
+            <trans-unit id="file.deleted" resname="file.deleted">
+                <source>File %s deleted.</source>
+                <target state="translated">Datei %s gelöscht.</target>
+            </trans-unit>
+            <trans-unit id="file.notDeleted" resname="file.notDeleted">
+                <source>File %s could not be deleted. Only files below the public directory can be deleted.</source>
+                <target state="translated">Datei %s konnte nicht gelöscht werden. Nur Dateien unterhalb des öffentlichen Verzeichnisses können gelöscht werden.</target>
+            </trans-unit>
+            <trans-unit id="plugins.title" resname="plugins.title">
+                <source>Content types</source>
+                <target state="translated">Inhaltstypen</target>
+            </trans-unit>
+            <trans-unit id="plugins.intro" resname="plugins.intro">
+                <source>All content types (CType) in tt_content. Since TYPO3 v14 plugins are content types, too.</source>
+                <target state="translated">Alle Inhaltstypen (CType) in tt_content. Seit TYPO3 v14 sind auch Plugins Inhaltstypen.</target>
+            </trans-unit>
+            <trans-unit id="plugins.select" resname="plugins.select">
+                <source>Select a content type</source>
+                <target state="translated">Inhaltstyp wählen</target>
+            </trans-unit>
+            <trans-unit id="plugins.none" resname="plugins.none">
+                <source>There are no content elements.</source>
+                <target state="translated">Es gibt keine Inhaltselemente.</target>
+            </trans-unit>
+            <trans-unit id="plugins.usages" resname="plugins.usages">
+                <source>"%1$s" is used %2$s times</source>
+                <target state="translated">„%1$s“ wird %2$s-mal verwendet</target>
+            </trans-unit>
+            <trans-unit id="templates.title" resname="templates.title">
+                <source>TypoScript records</source>
+                <target state="translated">TypoScript-Datensätze</target>
+            </trans-unit>
+            <trans-unit id="templates.countRoot" resname="templates.countRoot">
+                <source>%d root TypoScript records</source>
+                <target state="translated">%d Root-TypoScript-Datensätze</target>
+            </trans-unit>
+            <trans-unit id="templates.countAll" resname="templates.countAll">
+                <source>%d TypoScript records</source>
+                <target state="translated">%d TypoScript-Datensätze</target>
+            </trans-unit>
+            <trans-unit id="templates.showAll" resname="templates.showAll">
+                <source>Show all</source>
+                <target state="translated">Alle anzeigen</target>
+            </trans-unit>
+            <trans-unit id="templates.showRoot" resname="templates.showRoot">
+                <source>Show only root records</source>
+                <target state="translated">Nur Root-Datensätze anzeigen</target>
+            </trans-unit>
+            <trans-unit id="templates.staticFiles" resname="templates.staticFiles">
+                <source>Included static files</source>
+                <target state="translated">Eingebundene statische Dateien</target>
+            </trans-unit>
+            <trans-unit id="domains.title" resname="domains.title">
+                <source>Domain check</source>
+                <target state="translated">Domain-Prüfung</target>
+            </trans-unit>
+            <trans-unit id="domains.intro" resname="domains.intro">
+                <source>Checks robots.txt, sitemap.xml, favicon, Apple touch icon, security.txt, llms.txt, the 404 handling and the links to the legally required pages of every site.</source>
+                <target state="translated">Prüft für jede Site robots.txt, sitemap.xml, Favicon, Apple-Touch-Icon, security.txt, llms.txt, die 404-Behandlung und die Links auf die Pflichtseiten.</target>
+            </trans-unit>
+            <trans-unit id="domains.baseUrl" resname="domains.baseUrl">
+                <source>Base URL</source>
+                <target state="translated">Basis-URL</target>
+            </trans-unit>
+            <trans-unit id="domains.edit" resname="domains.edit">
+                <source>Edit site configuration</source>
+                <target state="translated">Site-Konfiguration bearbeiten</target>
+            </trans-unit>
+            <trans-unit id="domains.hint" resname="domains.hint">
+                <source>Hover over an icon to see the reason. Green: OK, yellow: works but should be improved, red: missing or wrong.</source>
+                <target state="translated">Für die Begründung mit der Maus auf ein Symbol zeigen. Grün: in Ordnung, gelb: funktioniert, sollte aber verbessert werden, rot: fehlt oder ist falsch.</target>
+            </trans-unit>
+            <trans-unit id="domains.check.robots" resname="domains.check.robots">
+                <source>robots.txt</source>
+                <target state="translated">robots.txt</target>
+            </trans-unit>
+            <trans-unit id="domains.check.sitemap" resname="domains.check.sitemap">
+                <source>sitemap.xml</source>
+                <target state="translated">sitemap.xml</target>
+            </trans-unit>
+            <trans-unit id="domains.check.favicon" resname="domains.check.favicon">
+                <source>favicon.ico</source>
+                <target state="translated">favicon.ico</target>
+            </trans-unit>
+            <trans-unit id="domains.check.appleTouchIcon" resname="domains.check.appleTouchIcon">
+                <source>apple-touch-icon.png</source>
+                <target state="translated">apple-touch-icon.png</target>
+            </trans-unit>
+            <trans-unit id="domains.check.securityTxt" resname="domains.check.securityTxt">
+                <source>security.txt</source>
+                <target state="translated">security.txt</target>
+            </trans-unit>
+            <trans-unit id="domains.check.llmsTxt" resname="domains.check.llmsTxt">
+                <source>llms.txt</source>
+                <target state="translated">llms.txt</target>
+            </trans-unit>
+            <trans-unit id="domains.check.notFound" resname="domains.check.notFound">
+                <source>404 page</source>
+                <target state="translated">404-Seite</target>
+            </trans-unit>
+            <trans-unit id="domains.check.legalPages" resname="domains.check.legalPages">
+                <source>Legal pages</source>
+                <target state="translated">Pflichtseiten</target>
+            </trans-unit>
+            <trans-unit id="domains.legal.imprint" resname="domains.legal.imprint">
+                <source>Imprint</source>
+                <target state="translated">Impressum</target>
+            </trans-unit>
+            <trans-unit id="domains.legal.privacy" resname="domains.legal.privacy">
+                <source>Privacy policy</source>
+                <target state="translated">Datenschutzerklärung</target>
+            </trans-unit>
+            <trans-unit id="domains.legal.accessibility" resname="domains.legal.accessibility">
+                <source>Accessibility statement</source>
+                <target state="translated">Erklärung zur Barrierefreiheit</target>
+            </trans-unit>
+            <trans-unit id="domains.msg.ok" resname="domains.msg.ok">
+                <source>Found</source>
+                <target state="translated">Vorhanden</target>
+            </trans-unit>
+            <trans-unit id="domains.msg.unreachable" resname="domains.msg.unreachable">
+                <source>Site not reachable (DNS, TLS or timeout, see TYPO3 log)</source>
+                <target state="translated">Site nicht erreichbar (DNS, TLS oder Zeitüberschreitung, siehe TYPO3-Log)</target>
+            </trans-unit>
+            <trans-unit id="domains.msg.status" resname="domains.msg.status">
+                <source>HTTP status %d</source>
+                <target state="translated">HTTP-Status %d</target>
+            </trans-unit>
+            <trans-unit id="domains.msg.html" resname="domains.msg.html">
+                <source>Answers with an HTML page instead of the file (probably a page or error page)</source>
+                <target state="translated">Liefert eine HTML-Seite statt der Datei (vermutlich eine Seite oder Fehlerseite)</target>
+            </trans-unit>
+            <trans-unit id="domains.msg.emptyBody" resname="domains.msg.emptyBody">
+                <source>Home page is empty</source>
+                <target state="translated">Startseite ist leer</target>
+            </trans-unit>
+            <trans-unit id="domains.msg.robotsBlocksAll" resname="domains.msg.robotsBlocksAll">
+                <source>Blocks all crawlers ("Disallow: /" for User-agent *)</source>
+                <target state="translated">Sperrt alle Crawler ("Disallow: /" für User-agent *)</target>
+            </trans-unit>
+            <trans-unit id="domains.msg.robotsNoSitemap" resname="domains.msg.robotsNoSitemap">
+                <source>Found, but without a "Sitemap:" line</source>
+                <target state="translated">Vorhanden, aber ohne "Sitemap:"-Zeile</target>
+            </trans-unit>
+            <trans-unit id="domains.msg.notFoundRedirect" resname="domains.msg.notFoundRedirect">
+                <source>Unknown URLs redirect (HTTP %d to %s) instead of answering 404</source>
+                <target state="translated">Unbekannte URLs leiten weiter (HTTP %d nach %s) statt 404 zu liefern</target>
+            </trans-unit>
+            <trans-unit id="domains.msg.softNotFound" resname="domains.msg.softNotFound">
+                <source>Unknown URLs answer HTTP %d instead of 404 (soft 404)</source>
+                <target state="translated">Unbekannte URLs liefern HTTP %d statt 404 (Soft-404)</target>
+            </trans-unit>
+            <trans-unit id="domains.msg.notFoundOk" resname="domains.msg.notFoundOk">
+                <source>Unknown URLs answer 404 with the configured error page</source>
+                <target state="translated">Unbekannte URLs liefern 404 mit der konfigurierten Fehlerseite</target>
+            </trans-unit>
+            <trans-unit id="domains.msg.notFoundNoHandler" resname="domains.msg.notFoundNoHandler">
+                <source>Answers 404, but the site configuration has no error handling for 404 (TYPO3 default page is shown)</source>
+                <target state="translated">Liefert 404, aber die Site-Konfiguration hat kein Error-Handling für 404 (TYPO3-Standardseite wird angezeigt)</target>
+            </trans-unit>
+            <trans-unit id="domains.msg.legalOk" resname="domains.msg.legalOk">
+                <source>Home page links imprint, privacy policy and accessibility statement</source>
+                <target state="translated">Startseite verlinkt Impressum, Datenschutzerklärung und Erklärung zur Barrierefreiheit</target>
+            </trans-unit>
+            <trans-unit id="domains.msg.legalMissing" resname="domains.msg.legalMissing">
+                <source>No link on the home page to: %s</source>
+                <target state="translated">Kein Link auf der Startseite zu: %s</target>
+            </trans-unit>
+            <trans-unit id="sha1.title" resname="sha1.title">
+                <source>TYPO3 SHA1 check</source>
+                <target state="translated">TYPO3-SHA1-Prüfung</target>
+            </trans-unit>
+            <trans-unit id="sha1.intro" resname="sha1.intro">
+                <source>Compares the files of the installed core packages with the SHA1 baseline of TYPO3 %s.</source>
+                <target state="translated">Vergleicht die Dateien der installierten Core-Pakete mit der SHA1-Referenz von TYPO3 %s.</target>
+            </trans-unit>
+            <trans-unit id="sha1.packages" resname="sha1.packages">
+                <source>%s core packages:</source>
+                <target state="translated">%s Core-Pakete:</target>
+            </trans-unit>
+            <trans-unit id="sha1.memoryLimit" resname="sha1.memoryLimit">
+                <source>PHP memory_limit: %s</source>
+                <target state="translated">PHP memory_limit: %s</target>
+            </trans-unit>
+            <trans-unit id="sha1.check.php" resname="sha1.check.php">
+                <source>Check PHP files</source>
+                <target state="translated">PHP-Dateien prüfen</target>
+            </trans-unit>
+            <trans-unit id="sha1.check.js" resname="sha1.check.js">
+                <source>Check JavaScript files</source>
+                <target state="translated">JavaScript-Dateien prüfen</target>
+            </trans-unit>
+            <trans-unit id="sha1.baseline" resname="sha1.baseline">
+                <source>Baseline:</source>
+                <target state="translated">Referenz:</target>
+            </trans-unit>
+            <trans-unit id="sha1.checked" resname="sha1.checked">
+                <source>%d files checked.</source>
+                <target state="translated">%d Dateien geprüft.</target>
+            </trans-unit>
+            <trans-unit id="sha1.allMatch" resname="sha1.allMatch">
+                <source>All checked files match.</source>
+                <target state="translated">Alle geprüften Dateien stimmen überein.</target>
+            </trans-unit>
+            <trans-unit id="sha1.altered" resname="sha1.altered">
+                <source>%d files altered</source>
+                <target state="translated">%d Dateien verändert</target>
+            </trans-unit>
+            <trans-unit id="sha1.unknown" resname="sha1.unknown">
+                <source>%d files not part of the core release</source>
+                <target state="translated">%d Dateien, die nicht zum Core-Release gehören</target>
+            </trans-unit>
+            <trans-unit id="sha1.missing" resname="sha1.missing">
+                <source>%d files missing</source>
+                <target state="translated">%d Dateien fehlen</target>
+            </trans-unit>
+            <trans-unit id="sha1.noBaseline" resname="sha1.noBaseline">
+                <source>There is no SHA1 baseline for TYPO3 %s yet. Generate it on a clean install with:</source>
+                <target state="translated">Für TYPO3 %s gibt es noch keine SHA1-Referenz. Auf einer sauberen Installation erzeugen mit:</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

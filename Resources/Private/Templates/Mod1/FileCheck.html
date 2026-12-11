@@ -1,60 +1,74 @@
-<html xmlns="http://www.w3.org/1999/xhtml" lang="en"
-      xmlns:v="http://typo3.org/ns/FluidTYPO3/Vhs/ViewHelpers"
-      xmlns:f="http://typo3.org/ns/TYPO3/Fluid/ViewHelpers"
-      xmlns:core="http://typo3.org/ns/TYPO3/CMS/Core/ViewHelpers" data-namespace-typo3-fluid="true">
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      xmlns:core="http://typo3.org/ns/TYPO3/CMS/Core/ViewHelpers"
+      data-namespace-typo3-fluid="true">
 
 <f:layout name="Module"/>
 
 <f:section name="Content">
-<f:comment>
-    <h1>File Check</h1>
-    <h5>Compare {cntFilesThere} sys_file entries to filesystem entries</h5>
-    <f:if condition="{cntFilesNotThere} == 0">
-        <f:then>
-            <p><core:icon identifier="actions-check-circle-alt" size="small" /> All files from sys_file have been found in the filesystem.</p>
-        </f:then>
-        <f:else>
-            <p><core:icon identifier="install-check-extables" size="small" /> {cntFilesNotThere} files are missing:</p>
-            <f:for as="file" each="{filesNotThere}">
-                {file}<br>
-            </f:for>
-        </f:else>
+    <h1><f:translate key="fileCheck.title"/></h1>
+    <p>
+        <f:variable name="storageList" value="{f:join(value: storages, separator: ', ')}"/>
+        <f:translate key="fileCheck.intro" arguments="{0: cntFiles, 1: storageList}"/><br>
+        <f:translate key="fileCheck.excludes"/> <code>{f:join(value: excludes, separator: ', ')}</code>
+    </p>
+
+    <h2><f:translate key="fileCheck.missing" arguments="{0: cntMissing}"/></h2>
+    <f:if condition="{missing}">
+        <f:render section="cli" arguments="{command: missingCommand, hint: 'fileCheck.cli.missing'}"/>
     </f:if>
+    <f:render section="directories" arguments="{directories: missing, showReferences: 1}"/>
 
-    <h5>List {cntExcessiveFiles} excessive filesystem entries that are not in sys_file</h5>
-    <f:if condition="{cntExcessiveFiles} == 0">
-        <f:then>
-            <p><core:icon identifier="actions-check-circle-alt" size="small" /> All files from filesystem have been found in the sys_file.</p>
-        </f:then>
-        <f:else>
-            <p><core:icon identifier="install-check-extables" size="small" /> {cntExcessiveFiles} files are excessive and should be considered be deleted:</p>
-            <f:for as="file" each="{excessiveFiles}">
-                {file}<br>
-            </f:for>
-        </f:else>
+    <h2><f:translate key="fileCheck.excessive" arguments="{0: cntExcessive}"/></h2>
+    <f:if condition="{excessive}">
+        <f:render section="cli" arguments="{command: excessiveCommand, hint: 'fileCheck.cli.excessive'}"/>
     </f:if>
-</f:comment>
+    <f:render section="directories" arguments="{directories: excessive}"/>
 
-    <h5>List missing</h5>
-    <f:for key="dir" as="cnt" each="{filesNotThere}">
-        {dir} ({cnt})<br>
-    </f:for>
+    <h2><f:translate key="fileCheck.referenced" arguments="{0: cntReferenced}"/></h2>
+    <f:render section="directories" arguments="{directories: referenced}"/>
+</f:section>
 
-    <h5>List directories required</h5>
-    <f:if condition="{cntDirsFromSFR} == 0">
+<f:section name="cli">
+    <p><f:translate key="{hint}"/></p>
+    <div class="input-group mb-3" style="max-width: 50rem">
+        <input type="text" class="form-control font-monospace" value="{command}" readonly>
+        <f:render section="copy" arguments="{command: command}"/>
+    </div>
+</f:section>
+
+<f:section name="copy">
+    <typo3-copy-to-clipboard text="{command}" class="btn btn-default" title="{f:translate(key: 'fileCheck.cli.copy')}">
+        <core:icon identifier="actions-clipboard" size="small"/>
+    </typo3-copy-to-clipboard>
+</f:section>
+
+<f:section name="directories">
+    <f:if condition="{directories}">
         <f:then>
-            <p><core:icon identifier="actions-check-circle-alt" size="small" /> There are no files in sys_file.</p>
+            <table class="table table-sm w-auto">
+                <f:if condition="{showReferences}">
+                    <thead>
+                    <tr>
+                        <th><f:translate key="fileCheck.directory"/></th>
+                        <th class="text-end"><f:translate key="fileCheck.files"/></th>
+                        <th class="text-end"><f:translate key="fileCheck.references"/></th>
+                        <th></th>
+                    </tr>
+                    </thead>
+                </f:if>
+                <tbody>
+                <f:for each="{directories}" key="directory" as="row">
+                    <tr>
+                        <td>{directory}</td>
+                        <td class="text-end">{row.count}</td>
+                        <f:if condition="{showReferences}"><td class="text-end">{row.references}</td></f:if>
+                        <td><f:if condition="{row.command}"><f:render section="copy" arguments="{command: row.command}"/></f:if></td>
+                    </tr>
+                </f:for>
+                </tbody>
+            </table>
         </f:then>
-        <f:else>
-            <p><core:icon identifier="actions-info-circle" size="small" /> {cntDirsFromSFR} directories required from sys_file_reference:</p>
-            <f:for key="dir" as="cnt" each="{dirsFromSFR}">
-                {dir} ({cnt})<br>
-            </f:for>
-        </f:else>
+        <f:else><p><core:icon identifier="actions-check-circle-alt" size="small"/> <f:translate key="none"/></p></f:else>
     </f:if>
-
-
-
-
 </f:section>
 </html>

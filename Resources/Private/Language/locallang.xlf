@@ -1,0 +1,527 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" datatype="plaintext" original="EXT:sysinfo/Resources/Private/Language/locallang.xlf" product-name="sysinfo">
+        <header/>
+        <body>
+            <trans-unit id="button.index" resname="button.index">
+                <source>Home</source>
+            </trans-unit>
+            <trans-unit id="button.user" resname="button.user">
+                <source>Users</source>
+            </trans-unit>
+            <trans-unit id="button.flexform" resname="button.flexform">
+                <source>Flexform</source>
+            </trans-unit>
+            <trans-unit id="button.deprecation" resname="button.deprecation">
+                <source>Deprecations</source>
+            </trans-unit>
+            <trans-unit id="button.fileCheck" resname="button.fileCheck">
+                <source>File check</source>
+            </trans-unit>
+            <trans-unit id="button.tenantCheck" resname="button.tenantCheck">
+                <source>Tenant check</source>
+            </trans-unit>
+            <trans-unit id="button.syslog" resname="button.syslog">
+                <source>Syslog</source>
+            </trans-unit>
+            <trans-unit id="button.securityCheck" resname="button.securityCheck">
+                <source>Security check</source>
+            </trans-unit>
+            <trans-unit id="button.shaOne" resname="button.shaOne">
+                <source>TYPO3 SHA1</source>
+            </trans-unit>
+            <trans-unit id="button.plugins" resname="button.plugins">
+                <source>Plugins</source>
+            </trans-unit>
+            <trans-unit id="button.rootTemplates" resname="button.rootTemplates">
+                <source>Templates</source>
+            </trans-unit>
+            <trans-unit id="button.checkDomains" resname="button.checkDomains">
+                <source>Site health</source>
+            </trans-unit>
+            <trans-unit id="index.title" resname="index.title">
+                <source>EXT:sysinfo</source>
+            </trans-unit>
+            <trans-unit id="index.intro" resname="index.intro">
+                <source>Please select a check.</source>
+            </trans-unit>
+            <trans-unit id="index.user" resname="index.user">
+                <source>Backend groups with their subgroups and users</source>
+            </trans-unit>
+            <trans-unit id="index.flexform" resname="index.flexform">
+                <source>Migration relevant values from tt_content.pi_flexform</source>
+            </trans-unit>
+            <trans-unit id="index.deprecation" resname="index.deprecation">
+                <source>Deprecation log, each message only once</source>
+            </trans-unit>
+            <trans-unit id="index.fileCheck" resname="index.fileCheck">
+                <source>Files in FAL missing in the file system, files in the file system without FAL record (may take a while on large installations)</source>
+            </trans-unit>
+            <trans-unit id="index.tenantCheck" resname="index.tenantCheck">
+                <source>Files in fileadmin/templates/&lt;tenant&gt;/ and fileadmin/kunden/&lt;tenant&gt;/ that are used on pages of another site</source>
+            </trans-unit>
+            <trans-unit id="index.syslog" resname="index.syslog">
+                <source>The most frequent sys_log entries per type</source>
+            </trans-unit>
+            <trans-unit id="index.securityCheck" resname="index.securityCheck">
+                <source>Checks the public directory for suspicious files and settings</source>
+            </trans-unit>
+            <trans-unit id="index.shaOne" resname="index.shaOne">
+                <source>Compares the installed core files with the SHA1 baseline of this TYPO3 version</source>
+            </trans-unit>
+            <trans-unit id="index.plugins" resname="index.plugins">
+                <source>Content types (CType) in use and where they are used</source>
+            </trans-unit>
+            <trans-unit id="index.rootTemplates" resname="index.rootTemplates">
+                <source>Root or all TypoScript records</source>
+            </trans-unit>
+            <trans-unit id="index.checkDomains" resname="index.checkDomains">
+                <source>Checks robots.txt, sitemap.xml, icons, security.txt, llms.txt, 404 handling and legal pages of every site (takes a while with many sites)</source>
+            </trans-unit>
+            <trans-unit id="back" resname="back">
+                <source>Back</source>
+            </trans-unit>
+            <trans-unit id="cancel" resname="cancel">
+                <source>Cancel</source>
+            </trans-unit>
+            <trans-unit id="delete" resname="delete">
+                <source>Delete</source>
+            </trans-unit>
+            <trans-unit id="show" resname="show">
+                <source>Show</source>
+            </trans-unit>
+            <trans-unit id="ok" resname="ok">
+                <source>OK</source>
+            </trans-unit>
+            <trans-unit id="none" resname="none">
+                <source>None found.</source>
+            </trans-unit>
+            <trans-unit id="col.uid" resname="col.uid">
+                <source>UID</source>
+            </trans-unit>
+            <trans-unit id="col.pid" resname="col.pid">
+                <source>Page ID</source>
+            </trans-unit>
+            <trans-unit id="col.page" resname="col.page">
+                <source>Page</source>
+            </trans-unit>
+            <trans-unit id="col.title" resname="col.title">
+                <source>Title</source>
+            </trans-unit>
+            <trans-unit id="col.description" resname="col.description">
+                <source>Description</source>
+            </trans-unit>
+            <trans-unit id="col.header" resname="col.header">
+                <source>Header</source>
+            </trans-unit>
+            <trans-unit id="col.site" resname="col.site">
+                <source>Site</source>
+            </trans-unit>
+            <trans-unit id="col.siteroot" resname="col.siteroot">
+                <source>Site root</source>
+            </trans-unit>
+            <trans-unit id="col.rootline" resname="col.rootline">
+                <source>Rootline</source>
+            </trans-unit>
+            <trans-unit id="state.hidden" resname="state.hidden">
+                <source>Hidden</source>
+            </trans-unit>
+            <trans-unit id="state.deleted" resname="state.deleted">
+                <source>Deleted</source>
+            </trans-unit>
+            <trans-unit id="state.visible" resname="state.visible">
+                <source>Visible</source>
+            </trans-unit>
+            <trans-unit id="user.title" resname="user.title">
+                <source>Groups and users</source>
+            </trans-unit>
+            <trans-unit id="user.intro" resname="user.intro">
+                <source>Every backend group with its users, followed by its subgroups.</source>
+            </trans-unit>
+            <trans-unit id="user.admin" resname="user.admin">
+                <source>admin</source>
+            </trans-unit>
+            <trans-unit id="user.selfReference" resname="user.selfReference">
+                <source>Group references itself as subgroup</source>
+            </trans-unit>
+            <trans-unit id="user.maxDepth" resname="user.maxDepth">
+                <source>Maximum nesting depth reached</source>
+            </trans-unit>
+            <trans-unit id="flexform.title" resname="flexform.title">
+                <source>Flexform insight</source>
+            </trans-unit>
+            <trans-unit id="flexform.intro" resname="flexform.intro">
+                <source>Choose one of the content types configured in the extension configuration:</source>
+            </trans-unit>
+            <trans-unit id="flexform.notConfigured" resname="flexform.notConfigured">
+                <source>No content types configured. Set ffCTypes (and ffPrefix) in the extension configuration of sysinfo.</source>
+            </trans-unit>
+            <trans-unit id="flexform.listing" resname="flexform.listing">
+                <source>%1$s: %2$s records</source>
+            </trans-unit>
+            <trans-unit id="flexform.values" resname="flexform.values">
+                <source>Values</source>
+            </trans-unit>
+            <trans-unit id="flexform.noFlexform" resname="flexform.noFlexform">
+                <source>no flexform</source>
+            </trans-unit>
+            <trans-unit id="flexform.noData" resname="flexform.noData">
+                <source>No records for content type "%s".</source>
+            </trans-unit>
+            <trans-unit id="deprecation.title" resname="deprecation.title">
+                <source>Deprecations</source>
+            </trans-unit>
+            <trans-unit id="deprecation.noFile" resname="deprecation.noFile">
+                <source>No deprecation log file found in var/log/.</source>
+            </trans-unit>
+            <trans-unit id="deprecation.chooseFile" resname="deprecation.chooseFile">
+                <source>There is more than one log file. Please choose one:</source>
+            </trans-unit>
+            <trans-unit id="deprecation.clearHide" resname="deprecation.clearHide">
+                <source>Show hidden again (%d)</source>
+            </trans-unit>
+            <trans-unit id="deprecation.delete" resname="deprecation.delete">
+                <source>Delete log file</source>
+            </trans-unit>
+            <trans-unit id="deprecation.hide" resname="deprecation.hide">
+                <source>Hide this message</source>
+            </trans-unit>
+            <trans-unit id="deprecation.summary" resname="deprecation.summary">
+                <source>%1$s: %2$s different messages</source>
+            </trans-unit>
+            <trans-unit id="deprecation.what" resname="deprecation.what">
+                <source>Type</source>
+            </trans-unit>
+            <trans-unit id="deprecation.issue" resname="deprecation.issue">
+                <source>Issue</source>
+            </trans-unit>
+            <trans-unit id="deprecation.message" resname="deprecation.message">
+                <source>Message</source>
+            </trans-unit>
+            <trans-unit id="deprecation.deleted" resname="deprecation.deleted">
+                <source>Log file %s deleted.</source>
+            </trans-unit>
+            <trans-unit id="deprecation.notDeleted" resname="deprecation.notDeleted">
+                <source>Log file %s could not be deleted.</source>
+            </trans-unit>
+            <trans-unit id="fileCheck.title" resname="fileCheck.title">
+                <source>File check</source>
+            </trans-unit>
+            <trans-unit id="fileCheck.intro" resname="fileCheck.intro">
+                <source>%1$s files in sys_file, local storages: %2$s</source>
+            </trans-unit>
+            <trans-unit id="fileCheck.excludes" resname="fileCheck.excludes">
+                <source>Excluded paths (extension configuration fileCheckExcludes):</source>
+            </trans-unit>
+            <trans-unit id="fileCheck.missing" resname="fileCheck.missing">
+                <source>%d files in FAL but missing in the file system, per directory</source>
+            </trans-unit>
+            <trans-unit id="fileCheck.excessive" resname="fileCheck.excessive">
+                <source>%d files in the file system without FAL record, per directory</source>
+            </trans-unit>
+            <trans-unit id="fileCheck.referenced" resname="fileCheck.referenced">
+                <source>%d directories with referenced files (sys_file_reference)</source>
+            </trans-unit>
+            <trans-unit id="fileCheck.cli.missing" resname="fileCheck.cli.missing">
+                <source>Clean up on the command line: deletes the FAL records of the missing files and marks their file references deleted. The command lists the files first and asks for confirmation (--dry-run only lists, --force skips the question). Copy the command of a single directory from the table below.</source>
+            </trans-unit>
+            <trans-unit id="fileCheck.cli.excessive" resname="fileCheck.cli.excessive">
+                <source>Index on the command line: creates FAL records for these files. The command lists the files first and asks for confirmation (--dry-run only lists, --force skips the question). Files that are not needed should be deleted instead.</source>
+            </trans-unit>
+            <trans-unit id="fileCheck.cli.copy" resname="fileCheck.cli.copy">
+                <source>Copy command</source>
+            </trans-unit>
+            <trans-unit id="fileCheck.directory" resname="fileCheck.directory">
+                <source>Directory</source>
+            </trans-unit>
+            <trans-unit id="fileCheck.files" resname="fileCheck.files">
+                <source>Files</source>
+            </trans-unit>
+            <trans-unit id="fileCheck.references" resname="fileCheck.references">
+                <source>File references</source>
+            </trans-unit>
+            <trans-unit id="syslog.title" resname="syslog.title">
+                <source>Syslog</source>
+            </trans-unit>
+            <trans-unit id="syslog.intro" resname="syslog.intro">
+                <source>Read the latest %d entries of sys_log. For more detailed error management see the System &gt; Log module.</source>
+            </trans-unit>
+            <trans-unit id="syslog.count" resname="syslog.count">
+                <source>Count</source>
+            </trans-unit>
+            <trans-unit id="syslog.type" resname="syslog.type">
+                <source>Type</source>
+            </trans-unit>
+            <trans-unit id="syslog.type.0" resname="syslog.type.0">
+                <source>0: message, a notice of an action that happened</source>
+            </trans-unit>
+            <trans-unit id="syslog.type.1" resname="syslog.type.1">
+                <source>1: error, typically a permission problem of a user</source>
+            </trans-unit>
+            <trans-unit id="syslog.type.2" resname="syslog.type.2">
+                <source>2: system error, should not happen for technical reasons</source>
+            </trans-unit>
+            <trans-unit id="syslog.type.3" resname="syslog.type.3">
+                <source>3: security notice, like login failures</source>
+            </trans-unit>
+            <trans-unit id="syslog.type.4" resname="syslog.type.4">
+                <source>4: warning</source>
+            </trans-unit>
+            <trans-unit id="syslog.deleteType" resname="syslog.deleteType">
+                <source>Delete all entries of the selected type</source>
+            </trans-unit>
+            <trans-unit id="syslog.top" resname="syslog.top">
+                <source>Top %1$d: %2$s</source>
+            </trans-unit>
+            <trans-unit id="syslog.total" resname="syslog.total">
+                <source>%1$d entries of this type, %2$d of them in this list</source>
+            </trans-unit>
+            <trans-unit id="syslog.last" resname="syslog.last">
+                <source>Last occurrence</source>
+            </trans-unit>
+            <trans-unit id="syslog.none" resname="syslog.none">
+                <source>No entries of this type.</source>
+            </trans-unit>
+            <trans-unit id="syslog.deleted" resname="syslog.deleted">
+                <source>%d entries deleted.</source>
+            </trans-unit>
+            <trans-unit id="security.title" resname="security.title">
+                <source>Security check</source>
+            </trans-unit>
+            <trans-unit id="security.intro" resname="security.intro">
+                <source>Items in red need your attention.</source>
+            </trans-unit>
+            <trans-unit id="security.trustedHosts.empty" resname="security.trustedHosts.empty">
+                <source>Warning: no value set!</source>
+            </trans-unit>
+            <trans-unit id="security.trustedHosts.disabled" resname="security.trustedHosts.disabled">
+                <source>Warning: the pattern matches any host, the trusted hosts check is effectively disabled!</source>
+            </trans-unit>
+            <trans-unit id="security.trustedHosts.default" resname="security.trustedHosts.default">
+                <source>(default: SERVER_NAME)</source>
+            </trans-unit>
+            <trans-unit id="security.index.title" resname="security.index.title">
+                <source>/index.php altered</source>
+            </trans-unit>
+            <trans-unit id="security.index.altered" resname="security.index.altered">
+                <source>/index.php differs from the reference install of this TYPO3 version. Check its content.</source>
+            </trans-unit>
+            <trans-unit id="security.index.noBaseline" resname="security.index.noBaseline">
+                <source>No SHA1 baseline for TYPO3 %s, /index.php cannot be compared.</source>
+            </trans-unit>
+            <trans-unit id="security.index.noSymlink" resname="security.index.noSymlink">
+                <source>/index.php is not a symlink.</source>
+            </trans-unit>
+            <trans-unit id="security.phpErrors.title" resname="security.phpErrors.title">
+                <source>/php_errors.log in the public directory</source>
+            </trans-unit>
+            <trans-unit id="security.phpErrors.found" resname="security.phpErrors.found">
+                <source>This file should not be there. Check its content for illegal activities and delete it.</source>
+            </trans-unit>
+            <trans-unit id="security.webroot.title" resname="security.webroot.title">
+                <source>PHP files in the public directory</source>
+            </trans-unit>
+            <trans-unit id="security.webroot.found" resname="security.webroot.found">
+                <source>%d files should not be there. Check their content and delete them.</source>
+            </trans-unit>
+            <trans-unit id="security.typo3temp.title" resname="security.typo3temp.title">
+                <source>PHP files in /typo3temp/</source>
+            </trans-unit>
+            <trans-unit id="security.typo3temp.found" resname="security.typo3temp.found">
+                <source>%d PHP files found in /typo3temp/.</source>
+            </trans-unit>
+            <trans-unit id="security.typo3conf.title" resname="security.typo3conf.title">
+                <source>Suspicious files in /typo3conf/</source>
+            </trans-unit>
+            <trans-unit id="security.typo3conf.found" resname="security.typo3conf.found">
+                <source>%d possibly illegal files found in /typo3conf/.</source>
+            </trans-unit>
+            <trans-unit id="security.suspicious.title" resname="security.suspicious.title">
+                <source>Suspicious code</source>
+            </trans-unit>
+            <trans-unit id="security.suspicious.found" resname="security.suspicious.found">
+                <source>%d lines contain suspicious code (eval, gzinflate, str_rot13, error_reporting(0)).</source>
+            </trans-unit>
+            <trans-unit id="security.seeAlso" resname="security.seeAlso">
+                <source>See also</source>
+            </trans-unit>
+            <trans-unit id="security.reports" resname="security.reports">
+                <source>Reports: Status report</source>
+            </trans-unit>
+            <trans-unit id="viewFile.title" resname="viewFile.title">
+                <source>View file</source>
+            </trans-unit>
+            <trans-unit id="viewFile.notAllowed" resname="viewFile.notAllowed">
+                <source>Only files below the public directory can be viewed or deleted.</source>
+            </trans-unit>
+            <trans-unit id="viewFile.confirmDelete" resname="viewFile.confirmDelete">
+                <source>Really delete this file? This cannot be undone.</source>
+            </trans-unit>
+            <trans-unit id="file.deleted" resname="file.deleted">
+                <source>File %s deleted.</source>
+            </trans-unit>
+            <trans-unit id="file.notDeleted" resname="file.notDeleted">
+                <source>File %s could not be deleted. Only files below the public directory can be deleted.</source>
+            </trans-unit>
+            <trans-unit id="plugins.title" resname="plugins.title">
+                <source>Content types</source>
+            </trans-unit>
+            <trans-unit id="plugins.intro" resname="plugins.intro">
+                <source>All content types (CType) in tt_content. Since TYPO3 v14 plugins are content types, too.</source>
+            </trans-unit>
+            <trans-unit id="plugins.select" resname="plugins.select">
+                <source>Select a content type</source>
+            </trans-unit>
+            <trans-unit id="plugins.none" resname="plugins.none">
+                <source>There are no content elements.</source>
+            </trans-unit>
+            <trans-unit id="plugins.usages" resname="plugins.usages">
+                <source>"%1$s" is used %2$s times</source>
+            </trans-unit>
+            <trans-unit id="templates.title" resname="templates.title">
+                <source>TypoScript records</source>
+            </trans-unit>
+            <trans-unit id="templates.countRoot" resname="templates.countRoot">
+                <source>%d root TypoScript records</source>
+            </trans-unit>
+            <trans-unit id="templates.countAll" resname="templates.countAll">
+                <source>%d TypoScript records</source>
+            </trans-unit>
+            <trans-unit id="templates.showAll" resname="templates.showAll">
+                <source>Show all</source>
+            </trans-unit>
+            <trans-unit id="templates.showRoot" resname="templates.showRoot">
+                <source>Show only root records</source>
+            </trans-unit>
+            <trans-unit id="templates.staticFiles" resname="templates.staticFiles">
+                <source>Included static files</source>
+            </trans-unit>
+            <trans-unit id="domains.title" resname="domains.title">
+                <source>Domain check</source>
+            </trans-unit>
+            <trans-unit id="domains.intro" resname="domains.intro">
+                <source>Checks robots.txt, sitemap.xml, favicon, Apple touch icon, security.txt, llms.txt, the 404 handling and the links to the legally required pages of every site.</source>
+            </trans-unit>
+            <trans-unit id="domains.baseUrl" resname="domains.baseUrl">
+                <source>Base URL</source>
+            </trans-unit>
+            <trans-unit id="domains.edit" resname="domains.edit">
+                <source>Edit site configuration</source>
+            </trans-unit>
+            <trans-unit id="domains.hint" resname="domains.hint">
+                <source>Hover over an icon to see the reason. Green: OK, yellow: works but should be improved, red: missing or wrong.</source>
+            </trans-unit>
+            <trans-unit id="domains.check.robots" resname="domains.check.robots">
+                <source>robots.txt</source>
+            </trans-unit>
+            <trans-unit id="domains.check.sitemap" resname="domains.check.sitemap">
+                <source>sitemap.xml</source>
+            </trans-unit>
+            <trans-unit id="domains.check.favicon" resname="domains.check.favicon">
+                <source>favicon.ico</source>
+            </trans-unit>
+            <trans-unit id="domains.check.appleTouchIcon" resname="domains.check.appleTouchIcon">
+                <source>apple-touch-icon.png</source>
+            </trans-unit>
+            <trans-unit id="domains.check.securityTxt" resname="domains.check.securityTxt">
+                <source>security.txt</source>
+            </trans-unit>
+            <trans-unit id="domains.check.llmsTxt" resname="domains.check.llmsTxt">
+                <source>llms.txt</source>
+            </trans-unit>
+            <trans-unit id="domains.check.notFound" resname="domains.check.notFound">
+                <source>404 page</source>
+            </trans-unit>
+            <trans-unit id="domains.check.legalPages" resname="domains.check.legalPages">
+                <source>Legal pages</source>
+            </trans-unit>
+            <trans-unit id="domains.legal.imprint" resname="domains.legal.imprint">
+                <source>Imprint</source>
+            </trans-unit>
+            <trans-unit id="domains.legal.privacy" resname="domains.legal.privacy">
+                <source>Privacy policy</source>
+            </trans-unit>
+            <trans-unit id="domains.legal.accessibility" resname="domains.legal.accessibility">
+                <source>Accessibility statement</source>
+            </trans-unit>
+            <trans-unit id="domains.msg.ok" resname="domains.msg.ok">
+                <source>Found</source>
+            </trans-unit>
+            <trans-unit id="domains.msg.unreachable" resname="domains.msg.unreachable">
+                <source>Site not reachable (DNS, TLS or timeout, see TYPO3 log)</source>
+            </trans-unit>
+            <trans-unit id="domains.msg.status" resname="domains.msg.status">
+                <source>HTTP status %d</source>
+            </trans-unit>
+            <trans-unit id="domains.msg.html" resname="domains.msg.html">
+                <source>Answers with an HTML page instead of the file (probably a page or error page)</source>
+            </trans-unit>
+            <trans-unit id="domains.msg.emptyBody" resname="domains.msg.emptyBody">
+                <source>Home page is empty</source>
+            </trans-unit>
+            <trans-unit id="domains.msg.robotsBlocksAll" resname="domains.msg.robotsBlocksAll">
+                <source>Blocks all crawlers ("Disallow: /" for User-agent *)</source>
+            </trans-unit>
+            <trans-unit id="domains.msg.robotsNoSitemap" resname="domains.msg.robotsNoSitemap">
+                <source>Found, but without a "Sitemap:" line</source>
+            </trans-unit>
+            <trans-unit id="domains.msg.notFoundRedirect" resname="domains.msg.notFoundRedirect">
+                <source>Unknown URLs redirect (HTTP %d to %s) instead of answering 404</source>
+            </trans-unit>
+            <trans-unit id="domains.msg.softNotFound" resname="domains.msg.softNotFound">
+                <source>Unknown URLs answer HTTP %d instead of 404 (soft 404)</source>
+            </trans-unit>
+            <trans-unit id="domains.msg.notFoundOk" resname="domains.msg.notFoundOk">
+                <source>Unknown URLs answer 404 with the configured error page</source>
+            </trans-unit>
+            <trans-unit id="domains.msg.notFoundNoHandler" resname="domains.msg.notFoundNoHandler">
+                <source>Answers 404, but the site configuration has no error handling for 404 (TYPO3 default page is shown)</source>
+            </trans-unit>
+            <trans-unit id="domains.msg.legalOk" resname="domains.msg.legalOk">
+                <source>Home page links imprint, privacy policy and accessibility statement</source>
+            </trans-unit>
+            <trans-unit id="domains.msg.legalMissing" resname="domains.msg.legalMissing">
+                <source>No link on the home page to: %s</source>
+            </trans-unit>
+            <trans-unit id="sha1.title" resname="sha1.title">
+                <source>TYPO3 SHA1 check</source>
+            </trans-unit>
+            <trans-unit id="sha1.intro" resname="sha1.intro">
+                <source>Compares the files of the installed core packages with the SHA1 baseline of TYPO3 %s.</source>
+            </trans-unit>
+            <trans-unit id="sha1.packages" resname="sha1.packages">
+                <source>%s core packages:</source>
+            </trans-unit>
+            <trans-unit id="sha1.memoryLimit" resname="sha1.memoryLimit">
+                <source>PHP memory_limit: %s</source>
+            </trans-unit>
+            <trans-unit id="sha1.check.php" resname="sha1.check.php">
+                <source>Check PHP files</source>
+            </trans-unit>
+            <trans-unit id="sha1.check.js" resname="sha1.check.js">
+                <source>Check JavaScript files</source>
+            </trans-unit>
+            <trans-unit id="sha1.baseline" resname="sha1.baseline">
+                <source>Baseline:</source>
+            </trans-unit>
+            <trans-unit id="sha1.checked" resname="sha1.checked">
+                <source>%d files checked.</source>
+            </trans-unit>
+            <trans-unit id="sha1.allMatch" resname="sha1.allMatch">
+                <source>All checked files match.</source>
+            </trans-unit>
+            <trans-unit id="sha1.altered" resname="sha1.altered">
+                <source>%d files altered</source>
+            </trans-unit>
+            <trans-unit id="sha1.unknown" resname="sha1.unknown">
+                <source>%d files not part of the core release</source>
+            </trans-unit>
+            <trans-unit id="sha1.missing" resname="sha1.missing">
+                <source>%d files missing</source>
+            </trans-unit>
+            <trans-unit id="sha1.noBaseline" resname="sha1.noBaseline">
+                <source>There is no SHA1 baseline for TYPO3 %s yet. Generate it on a clean install with:</source>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

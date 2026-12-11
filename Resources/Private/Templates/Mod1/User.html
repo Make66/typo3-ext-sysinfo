@@ -1,14 +1,12 @@
-{namespace tt=Taketool\Sysinfo\ViewHelpers}
-<html xmlns="http://www.w3.org/1999/xhtml" lang="en"
-      xmlns:f="http://typo3.org/ns/TYPO3/Fluid/ViewHelpers"
-      data-namespace-typo3-fluid="true">
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
 
 <f:layout name="Module"/>
 
 <f:section name="Content">
-    <h1>Groups and Users</h1>
-
-    <f:format.raw>{tree}</f:format.raw>
-
+    <h1><f:translate key="user.title"/></h1>
+    <p><f:translate key="user.intro"/></p>
+    <f:for each="{tree}" as="group">
+        <ul><f:render partial="UserGroup" arguments="{group: group}"/></ul>
+    </f:for>
 </f:section>
 </html>

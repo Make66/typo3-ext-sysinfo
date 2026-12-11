@@ -1,0 +1,37 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      xmlns:core="http://typo3.org/ns/TYPO3/CMS/Core/ViewHelpers"
+      data-namespace-typo3-fluid="true">
+
+<f:layout name="Module"/>
+
+<f:section name="Content">
+    <h1><f:translate key="sha1.check.{fileType}"/></h1>
+    <p><f:translate key="sha1.baseline"/> <code>{baselineFile}</code></p>
+
+    <f:if condition="{hasBaseline}">
+        <f:then>
+            <p><f:translate key="sha1.checked" arguments="{0: cntChecked}"/></p>
+            <f:if condition="!{altered} && !{unknown} && !{missing}">
+                <p class="text-success"><core:icon identifier="actions-check"/> <f:translate key="sha1.allMatch"/></p>
+            </f:if>
+            <f:render section="list" arguments="{label: 'sha1.altered', files: altered}"/>
+            <f:render section="list" arguments="{label: 'sha1.unknown', files: unknown}"/>
+            <f:render section="list" arguments="{label: 'sha1.missing', files: missing}"/>
+        </f:then>
+        <f:else>
+            <p class="text-danger"><core:icon identifier="actions-close"/> <f:translate key="sha1.noBaseline" arguments="{0: t3version}"/></p>
+            <p><code>ddev typo3 sysinfo:sha1:generate</code></p>
+        </f:else>
+    </f:if>
+
+    <f:link.action action="shaOne" class="btn btn-default"><f:translate key="back"/></f:link.action>
+</f:section>
+
+<f:section name="list">
+    <f:if condition="{files}">
+        <h2 class="text-danger"><f:translate key="{label}" arguments="{0: '{files -> f:count()}'}"/></h2>
+        <pre><f:for each="{files}" as="file">{file}
+</f:for></pre>
+    </f:if>
+</f:section>
+</html>

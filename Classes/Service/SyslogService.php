@@ -1,131 +1,85 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Taketool\Sysinfo\Service;
 
-use Doctrine\DBAL\Exception;
-//use Taketool\Sysinfo\Domain\Model\LogEntry;
-use Taketool\Sysinfo\Domain\Repository\LogEntryRepository;
-use Taketool\Sysinfo\Utility\SysinfoUtility;
 use TYPO3\CMS\Belog\Domain\Model\Constraint;
-use TYPO3\CMS\Belog\Domain\Model\LogEntry;
-use TYPO3\CMS\Core\Utility\DebugUtility;
+use TYPO3\CMS\Belog\Domain\Repository\LogEntryRepository;
+use TYPO3\CMS\Core\Database\Connection;
+use TYPO3\CMS\Core\Database\ConnectionPool;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
 
-class SyslogService
+final class SyslogService
 {
+    public const LOG_TYPES = [0, 1, 2, 3, 4];
+    private const MAX_READ = 10000;
+    private const MAX_SHOWN = 20;
+
     public function __construct(
-        protected readonly LogEntryRepository $logEntryRepository,
-    ){}
+        private readonly ConnectionPool $connectionPool,
+        private readonly LogEntryRepository $logEntryRepository,
+    ) {}
 
     public function getLog(int $logType): array
     {
-        // Fetch logs
-        $rawLogs = $this->logEntryRepository->findByConstraint($this->getSyslogConstraint());
+        $constraint = new Constraint();
+        $constraint->setStartTimestamp(0);
+        $constraint->setEndTimestamp(time());
+        $constraint->setNumber(self::MAX_READ);
+        $logs = $this->logEntryRepository->findByConstraint($constraint);
 
-        //deliver only <max> +1 entries
-        $max = 19;
+        $logsCount = array_fill_keys(self::LOG_TYPES, 0);
+        $grouped = [];
+        foreach ($logs as $log) {
+            $logsCount[$log->getError()] = ($logsCount[$log->getError()] ?? 0) + 1;
+            if ($log->getError() !== $logType) {
+                continue;
+            }
+            $hash = md5($log->getDetails());
+            $grouped[$hash] ??= ['cnt' => 0, 'detail' => $log->getDetails(), 'uids' => [], 'ts' => $log->getTstamp()];
+            $grouped[$hash]['cnt']++;
+            $grouped[$hash]['uids'][] = $log->getUid();
+        }
+        usort($grouped, static fn(array $a, array $b): int => $b['cnt'] <=> $a['cnt']);
 
-        $logs = [];
-        $msg = '';
-        $cntErrors = 0;
-        $cntErrorsShown = 0;
-        $logsCount[0] = 0;
-        $logsCount[1] = 0;
-        $logsCount[2] = 0;
-        $logsCount[3] = 0;
-
-        //DebugUtility::debug($rawLogs);
-
-        // If no logs were found, we don't need to continue
-        if (($cntLogs = count($rawLogs)) > 0) {
-            // Filter for errors, because the LogRepo cannot filter them in advance
-            $logsByType[0] = array_filter($rawLogs, function (LogEntry $log) {
-                return $log->getError() == 0;
-            });
-            $logsCount[0] = count($logsByType[0]);
-
-            $logsByType[1] = array_filter($rawLogs, function (LogEntry $log) {
-                return $log->getError() == 1;
-            });
-            $logsCount[1] = count($logsByType[1]);
-
-            $logsByType[2] = array_filter($rawLogs, function (LogEntry $log) {
-                return $log->getError() == 2;
-            });
-            $logsCount[2] = count($logsByType[2]);
-
-            $logsByType[3] = array_filter($rawLogs, function (LogEntry $log) {
-                return $log->getError() == 3;
-            });
-            $logsCount[3] = count($logsByType[3]);
-
-            if (($cntErrors = count($logsByType[$logType])) > 0) {
-
-                // collect all errors to hash => errorDetails[cnt, detail, uidList]
-                $res = [];
-                foreach ($logsByType[$logType] as $log)
-                {
-                    $detail = $log->getDetails();
-                    $hash = hash('md5', $detail);
-                    // first error of this kind
-                    if (empty($res[$hash])) {
-                        $res[$hash]['cnt'] = 1;
-                        $res[$hash]['detail'] = $detail;
-                        // subsequent errors of this kind
-                    } else {
-                        $res[$hash]['cnt'] += 1;
-                    }
-                    $res[$hash]['uidList'][] = $log->getUid();
-                    $res[$hash]['ts'] = $log->getTstamp();
-                }
-                $res = SysinfoUtility::sortReverse($res, 'cnt');
-
-                // deliver only <max> +1 entries
-                $cnt = 0;
-                foreach ($res as $r)
-                {
-                    $cntErrorsShown += $r['cnt'];
-                    $r['uidList'] = implode(',', $r['uidList']);
-                    $logs[] = $r;
-                    if ($cnt++ >= $max) break;
-                }
-            } else $msg = 'No error logs after filtering available.';
-        } else $msg = 'No error logs available.';
+        $shown = array_slice($grouped, 0, self::MAX_SHOWN);
+        foreach ($shown as &$entry) {
+            $entry['uidList'] = implode(',', $entry['uids']);
+            unset($entry['uids']);
+        }
+        unset($entry);
 
         return [
-            'cntErrors' => $cntErrors,
-            'cntErrorsShown' => $cntErrorsShown,
-            'cntLogs' => $cntLogs,
-            'logs' => $logs,
-            'msg' => $msg,
+            'cntLogs' => count($logs),
+            'cntErrors' => $logsCount[$logType] ?? 0,
+            'cntErrorsShown' => array_sum(array_column($shown, 'cnt')),
+            'logs' => $shown,
             'logsCount' => $logsCount,
+            'maxShown' => self::MAX_SHOWN,
         ];
     }
 
-    /**
-     * @throws Exception
-     */
     public function deleteByUidList(string $uidList): int
     {
-        return $this->logEntryRepository->deleteByUidList($uidList);
+        $uids = array_filter(GeneralUtility::intExplode(',', $uidList, true));
+        if ($uids === []) {
+            return 0;
+        }
+        $deleted = 0;
+        foreach (array_chunk($uids, 1000) as $chunk) {
+            $queryBuilder = $this->connectionPool->getQueryBuilderForTable('sys_log');
+            $deleted += $queryBuilder
+                ->delete('sys_log')
+                ->where($queryBuilder->expr()->in('uid', $queryBuilder->createNamedParameter($chunk, Connection::PARAM_INT_ARRAY)))
+                ->executeStatement();
+        }
+        return $deleted;
     }
 
-    /**
-     * @throws Exception
-     */
     public function deleteByLogType(int $logType): int
     {
-        return $this->logEntryRepository->deleteByLogType($logType);
+        return $this->connectionPool->getConnectionForTable('sys_log')
+            ->delete('sys_log', ['error' => $logType], [Connection::PARAM_INT]);
     }
-
-    protected function getSyslogConstraint(): Constraint
-    {
-        /** @var Constraint $constraint */
-        $constraint = GeneralUtility::makeInstance(Constraint::class);
-        $constraint->setStartTimestamp(0); // Output all reports for test purposes (but will be limited again, so don't worry)
-        $constraint->setNumber(10000);
-        $constraint->setEndTimestamp(time());
-        return $constraint;
-    }
-
 }

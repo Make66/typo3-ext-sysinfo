@@ -6,8 +6,3 @@ services:
 
   Taketool\Sysinfo\:
     resource: '../Classes/*'
-
-  Taketool\Sysinfo\Controller\CurlController:
-    public: true
-    arguments:
-      - '@Psr\Http\Message\ResponseFactoryInterface'

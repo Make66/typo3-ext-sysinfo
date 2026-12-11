@@ -6,5 +6,7 @@ ffPrefix =
 ffCTypes =
 # cat=Flexform; type=string; label=Flexform fields to investigate as CSV
 ffFields = image,overlayImage,link,buttonLink
+# cat=FileCheck; type=string; label=File check exclusions: CSV of path parts (relative to the public path, e.g. /fileadmin/templates/). Paths containing one of them are not reported. _processed_, _temp_, .htaccess and index.html are always excluded.
+fileCheckExcludes = /fileadmin/templates/,/fileadmin/powermail_upload/
 # cat=TenantCheck; type=string; label=Tenant folder to site mapping, overrides name matching. CSV of folder=site1|site2, folder is "<tenant>" or "templates/<tenant>" / "kunden/<tenant>". Empty site list = shared folder, not checked. Example: kunden/Ablage=gemeindewerke, fonts=
 tenantMap =

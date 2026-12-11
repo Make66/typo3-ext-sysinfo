@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Taketool\Sysinfo\Service;
 
 use TYPO3\CMS\Core\Configuration\ExtensionConfiguration;
@@ -20,7 +22,7 @@ use TYPO3\CMS\Core\Utility\GeneralUtility;
  *     or both start with the same word (muehlrad_neu => muehlrad-budenheim)
  * Folders without a site are reported, but their references are not checked.
  */
-class TenantCheckService
+final class TenantCheckService
 {
     protected const AREAS = ['templates', 'kunden'];
     protected const CHUNK = 1000;
@@ -33,6 +35,38 @@ class TenantCheckService
         protected readonly ExtensionConfiguration $extensionConfiguration,
         protected readonly SiteFinder $siteFinder,
     ) {}
+
+    /**
+     * check() grouped by the site the file is used in, ready for the template.
+     */
+    public function getReport(string $noSiteLabel): array
+    {
+        $result = $this->check();
+
+        $groups = [];
+        foreach ($result['violations'] as $violation) {
+            $site = $violation['usedInSite'] ?: $noSiteLabel;
+            $groups[$site] ??= ['site' => $site, 'violations' => [], 'files' => []];
+            $groups[$site]['violations'][] = $violation;
+            $groups[$site]['files'][$violation['path']] = true;
+        }
+        ksort($groups);
+        foreach ($groups as &$group) {
+            $group['cntViolations'] = count($group['violations']);
+            $group['cntFiles'] = count($group['files']);
+            unset($group['files']);
+        }
+        unset($group);
+
+        return [
+            'groups' => array_values($groups),
+            'cntViolations' => count($result['violations']),
+            'cntFiles' => count(array_unique(array_column($result['violations'], 'path'))),
+            'cntChecked' => $result['cntChecked'],
+            'tenants' => $result['tenants'],
+            'unmapped' => $result['unmapped'],
+        ];
+    }
 
     /**
      * @return array{violations: array, tenants: array, unmapped: array, cntChecked: int}

@@ -1,94 +1,60 @@
-{namespace tt=Taketool\Sysinfo\ViewHelpers}
-<html data-namespace-typo3-fluid="true" lang="en"
-      xmlns="http://www.w3.org/1999/xhtml"
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
       xmlns:core="http://typo3.org/ns/TYPO3/CMS/Core/ViewHelpers"
-      xmlns:f="http://typo3.org/ns/TYPO3/Fluid/ViewHelpers"
-      xmlns:v="http://typo3.org/ns/FluidTYPO3/Vhs/ViewHelpers">
+      data-namespace-typo3-fluid="true">
 
 <f:layout name="Module"/>
-<f:debug>{_all}</f:debug>
+
 <f:section name="Content">
+    <h1><f:translate key="deprecation.title"/></h1>
 
-  <f:flashMessages/>
+    <f:if condition="!{data.logFiles}">
+        <p><f:translate key="deprecation.noFile"/></p>
+    </f:if>
 
-  <h1>Deprecations</h1>
+    <f:if condition="{data.logFiles -> f:count()} > 1">
+        <p><f:translate key="deprecation.chooseFile"/></p>
+        <ul>
+            <f:for each="{data.logFiles}" as="file">
+                <li><f:link.action action="deprecation" arguments="{logFile: file}">{file}</f:link.action></li>
+            </f:for>
+        </ul>
+    </f:if>
 
-  <f:if condition="{data.logFiles->f:count()} >1">
-    <f:then>
-      <p>There is more than one log file. Please choose a log file to investigate:</p>
-      <ul>
-        <f:for as="logFile" each="{data.logFiles}">
-          <li style="list-style: none;">
-            <f:link.action action="deprecation" arguments="{logFile: logFile}">{logFile} {core:icon(identifier:'actions-link', title: 'select to continue')}</f:link.action>
-          </li>
-        </f:for>
-      </ul>
-    </f:then>
-  </f:if>
+    <f:if condition="{data.logFile}">
+        <div class="d-flex gap-2 mb-3">
+            <f:form action="deprecationClearHide" arguments="{logFile: data.logFile}">
+                <f:form.button class="btn btn-default"><core:icon identifier="actions-filter"/> <f:translate key="deprecation.clearHide" arguments="{0: data.cntHidden}"/></f:form.button>
+            </f:form>
+            <f:form action="deprecationDelete" arguments="{logFile: data.logFile}">
+                <f:form.button class="btn btn-danger"><core:icon identifier="actions-delete"/> <f:translate key="deprecation.delete"/></f:form.button>
+            </f:form>
+        </div>
 
-  <f:if condition="{data.msg}">
-    <f:then>
-      <p>{data.msg}</p>
-    </f:then>
-    <f:else>
-
-      <div class="actions" style="position: absolute;right: 2rem;">
-        <div style="display: inline-block;"><f:render section="clearHideButton" arguments="{cntFiltered: cntFiltered}" /></div>
-        <div style="display: inline-block;"><f:render section="deleteLogButton" arguments="{logFile: data.logFile}" /></div>
-      </div>
-
-      <h3>Summary of {data.logFile}</h3>
-      <p>We read a consolidated count of {data.res->f:count()} different deprecation log entries
-      </p>
-
-      <table>
-        <thead>
-        <th>What</th>
-        <th>&nbsp;&nbsp;&nbsp;</th>
-        <th>Issue</th>
-        <th>Message</th>
-        </thead>
-        <tbody>
-        <f:for as="log" each="{data.res}" key="key" iteration="i">
-          <tr>
-            <td nowrap="true" style="vertical-align: top">{log.what}</td>
-            <td style="vertical-align: top"><f:render section="hideButton" arguments="{key: key}" /></td>
-            <td style="vertical-align: top">{log.issue}</td>
-            <td style="">{log.row}</td>
-          </tr>
-        </f:for>
-        </tbody>
-      </table>
-
-    </f:else>
-  </f:if>
+        <h2><f:translate key="deprecation.summary" arguments="{0: data.logFile, 1: '{data.res -> f:count()}'}"/></h2>
+        <table class="table table-sm">
+            <thead>
+            <tr>
+                <th><f:translate key="deprecation.what"/></th>
+                <th></th>
+                <th><f:translate key="deprecation.issue"/></th>
+                <th><f:translate key="deprecation.message"/></th>
+            </tr>
+            </thead>
+            <tbody>
+            <f:for each="{data.res}" key="hash" as="log">
+                <tr>
+                    <td class="text-nowrap">{log.what}</td>
+                    <td>
+                        <f:form action="deprecationHide" arguments="{key: hash, logFile: data.logFile}">
+                            <f:form.button class="btn btn-sm btn-borderless" title="{f:translate(key: 'deprecation.hide')}"><core:icon identifier="actions-close"/></f:form.button>
+                        </f:form>
+                    </td>
+                    <td>{log.issue}</td>
+                    <td><small>{log.row}</small></td>
+                </tr>
+            </f:for>
+            </tbody>
+        </table>
+    </f:if>
 </f:section>
-
-<f:section name="deleteLogButton">
-  <f:form
-      action="deprecationDelete"
-      arguments="{logFile: logFile}">
-    <f:form.button name="deprecationDeleteButton" style="border: 1px solid;" value="DeleteAllDeprecationLogEntries">
-      <core:icon identifier="actions-delete"/> Delete deprecation log file
-    </f:form.button>
-  </f:form>
-</f:section>
-
-<f:section name="clearHideButton">
-  <f:form action="deprecationClearHide">
-    <f:form.button value="ClearHide" style="border: 1px solid;"><core:icon identifier="actions-close" />Clear hide filter ({cntFiltered})</f:form.button>
-  </f:form>
-</f:section>
-
-<f:section name="hideButton">
-  <f:form
-      id="deprecation-hide-{key}"
-      action="deprecationHide"
-      arguments="{key: key}"
-      style="margin-top: -1.8em;">
-    <f:form.button title="Hide this" name="hide-{key}" value="HideThisSha1" style="border: 0; margin-top: 1.4rem;
-};background-color: white; color: red;"><core:icon identifier="actions-close" /></f:form.button>
-  </f:form>
-</f:section>
-
 </html>

@@ -1,0 +1,26 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<li>
+    {group.uid}: <strong>{group.title}</strong>
+    <f:if condition="{group.users}">
+        <ul>
+            <f:for each="{group.users}" as="user">
+                <li>
+                    <f:if condition="{user.admin}">
+                        <f:then><span class="text-primary">{user.username}</span> (<f:translate key="user.admin"/>)</f:then>
+                        <f:else>{user.username}<f:if condition="{user.realName}"> ({user.realName})</f:if></f:else>
+                    </f:if>
+                </li>
+            </f:for>
+        </ul>
+    </f:if>
+    <f:if condition="{group.selfReference}"><span class="text-danger"><f:translate key="user.selfReference"/></span></f:if>
+    <f:if condition="{group.maxDepthReached}"><span class="text-danger"><f:translate key="user.maxDepth"/></span></f:if>
+    <f:if condition="{group.children}">
+        <ul>
+            <f:for each="{group.children}" as="child">
+                <f:render partial="UserGroup" arguments="{group: child}"/>
+            </f:for>
+        </ul>
+    </f:if>
+</li>
+</html>

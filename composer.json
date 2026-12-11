@@ -24,15 +24,15 @@
     "404"
   ],
   "require": {
-    "typo3/cms-core": "^14",
-    "ext-curl": "*",
-    "ext-PDO": "*",
-    "ext-posix": "*",
     "php": "^8.2",
-    "ext-zlib": "*"
+    "ext-zlib": "*",
+    "typo3/cms-backend": "^14",
+    "typo3/cms-belog": "^14",
+    "typo3/cms-core": "^14",
+    "typo3/cms-extbase": "^14"
   },
-  "require-dev": {
-    "nng/nnhelpers": "^2.0"
+  "suggest": {
+    "ext-posix": "Shows owner and group names instead of numeric ids in the security check"
   },
   "autoload": {
     "psr-4": {
@@ -42,19 +42,8 @@
   "replace": {
     "typo3-ter/sysinfo": "self.version"
   },
-  "config": {
-    "vendor-dir": ".Build/vendor",
-    "bin-dir": ".Build/bin"
-  },
-  "scripts": {
-    "post-autoload-dump": [
-      "TYPO3\\TestingFramework\\Composer\\ExtensionTestEnvironment::prepare"
-    ]
-  },
   "extra": {
     "typo3/cms": {
-      "cms-package-dir": "{$vendor-dir}/typo3/cms",
-      "web-dir": ".Build/public",
       "extension-key": "sysinfo"
     }
   }

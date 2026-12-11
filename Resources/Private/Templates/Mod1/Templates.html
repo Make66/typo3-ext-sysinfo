@@ -1,0 +1,45 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+
+<f:layout name="Module"/>
+
+<f:section name="Content">
+    <h1><f:translate key="templates.title"/></h1>
+    <p>
+        <f:if condition="{rootOnly}">
+            <f:then>
+                <f:translate key="templates.countRoot" arguments="{0: '{templates -> f:count()}'}"/>
+                <f:link.action action="allTemplates" class="btn btn-default btn-sm ms-2"><f:translate key="templates.showAll"/></f:link.action>
+            </f:then>
+            <f:else>
+                <f:translate key="templates.countAll" arguments="{0: '{templates -> f:count()}'}"/>
+                <f:link.action action="rootTemplates" class="btn btn-default btn-sm ms-2"><f:translate key="templates.showRoot"/></f:link.action>
+            </f:else>
+        </f:if>
+    </p>
+
+    <table class="table table-sm table-striped">
+        <thead>
+        <tr>
+            <th><f:translate key="col.uid"/></th>
+            <th><f:translate key="col.page"/></th>
+            <th><f:translate key="col.title"/></th>
+            <th><f:translate key="col.description"/></th>
+            <th><f:translate key="col.siteroot"/></th>
+            <th><f:translate key="templates.staticFiles"/></th>
+        </tr>
+        </thead>
+        <tbody>
+        <f:for each="{templates}" as="template">
+            <tr>
+                <td>{template.uid}</td>
+                <td><f:be.link route="web_typoscript_infomodify" parameters="{id: template.pid}">{template.pid}: /{template.rootline}</f:be.link></td>
+                <td>{template.title}</td>
+                <td>{template.description}</td>
+                <td>{template.siteroot}</td>
+                <td><f:for each="{template.includeStaticFiles}" as="file" iteration="i">{file}<f:if condition="!{i.isLast}"><br></f:if></f:for></td>
+            </tr>
+        </f:for>
+        </tbody>
+    </table>
+</f:section>
+</html>
