@@ -42,6 +42,18 @@ The module only reports; it offers the matching CLI command per directory (core 
 - `sysinfo:fal:missing` deletes `sys_file`, `sys_file_metadata`, `sys_file_processedfile` and the `sys_refindex` rows pointing to the file. Its `sys_file_reference` records are marked `deleted` (not removed, so they stay visible in history/recycler). For each parent record the counter field of a TCA `type=file` column is recalculated and the reference index of the parent is updated. Leftover processed images in `_processed_/` are removed by core `cleanup:localprocessedfiles`; references marked deleted are purged by `cleanup:deletedrecords`. The core has no command for missing FAL files: its storage indexer scheduler task only sets `sys_file.missing = 1`.
 - `sysinfo:fal:index` creates the records through core's `Index\Indexer::createIndexEntry()`, so metadata extraction runs as on upload. Files that are not needed belong deleted, not indexed; the command does not decide that.
 
+### Mime type clean-up
+
+In current 12.4 and 13.4 patch releases and in v14 the reports module (FAL status, `ResourceConsistencyService`) and every file operation reject files whose `sys_file.mime_type` is not one of the types `MimeTypeDetector` knows for the extension. The stored type comes from libmagic (`finfo`) at indexing time, which reports many web assets generically: WOFF/WOFF2 as `application/octet-stream`, SCSS/LESS/CSS as `text/x-asm` or `text/troff`, MP4 as `video/3gpp`, MOV as `video/mp4`, Illustrator files as `application/pdf`. Changing the config alone does not clear the report, because the check reads the stored type.
+
+- `ext_localconf.php` adds `MimeTypeService::COMPATIBILITY` to `$GLOBALS['TYPO3_CONF_VARS']['SYS']['FileInfo']['mimeTypeCompatibility']` with `??=`, so values set in `config/system/` win. Core's `MimeTypeCompatibilityTypeGuesser` maps a generic type to the concrete one only if the file was detected as exactly that generic type, so the check still rejects e.g. a PHP file named `.woff`.
+- `sysinfo:fal:mimetype` finds inconsistent records with one `GROUP BY extension, mime_type` query (instead of the report's walk through every folder), detects each file again through `FileInfo` (all guessers, incl. the compatibility list) and decides per file:
+  - **reindex**: the type detected now is valid; `Index\Indexer::updateIndexEntry()` stores it.
+  - **convert** (`--convert`): GD can read the content (GIF, JPEG, PNG, WebP) and the extension is an image format. The image is written in the format of its extension and put back with `ResourceStorage::replaceFile()`, so the file name, hard-coded template paths and file references stay; events fire and the record is re-indexed. ICO is written as an ICO container holding one PNG (≤ 256 px), which every current browser reads; GraphicsMagick, often the configured processor, cannot write ICO. JPEG output is flattened on white. JPEG content saved as `.png` grows.
+  - **review**: anything else (e.g. `text/html` in a `.js` or `.xml` file, an encrypted krpano `.swf`). Never changed automatically: this is what the core check is for.
+  - **missing**: record without file.
+- The action is determined again right before each fix, because `sys_file` can hold several records for the same identifier: after the first one is converted, the others are only re-indexed.
+
 ## Syslog
 
 Reads the newest 10 000 `sys_log` rows through belog's `LogEntryRepository` and groups them by message. v14 knows five error classes (`SystemLogErrorClassification`: 0 message, 1 user error, 2 system error, 3 security notice, 4 warning); the old module only knew 0–3. Deleting uses typed parameters (`PARAM_INT_ARRAY`); the former repository subclass put the raw request value into an `IN()` clause.

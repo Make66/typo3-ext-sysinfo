@@ -13,6 +13,7 @@ Every check follows the same pattern, first used by the Tenant Check: the contro
 | Flexform | `flexform` | `FlexformService` | `Mod1/Flexform` |
 | Deprecations | `deprecation`, `deprecationHide`, `deprecationClearHide`, `deprecationDelete` | `DeprecationService` | `Mod1/Deprecation` |
 | File check | `fileCheck` + CLI `sysinfo:fal:missing`, `sysinfo:fal:index` | `FileCheckService` | `Mod1/FileCheck` |
+| Mime types | CLI only: `sysinfo:fal:mimetype`, config in `ext_localconf.php` | `MimeTypeService` | – |
 | Tenant check | `tenantCheck` | `TenantCheckService::getReport()` | `Mod1/TenantCheck` |
 | Syslog | `syslog`, `syslogDelete` | `SyslogService` | `Mod1/Syslog` |
 | Security check | `securityCheck`, `viewFile`, `deleteFile` | `SecurityCheckService` | `Mod1/SecurityCheck`, `Mod1/ViewFile` |

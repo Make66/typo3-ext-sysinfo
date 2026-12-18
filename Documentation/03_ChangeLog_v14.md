@@ -14,6 +14,7 @@
 ## Added
 
 - Domain check became **Site health**: new checks for favicon.ico, apple-touch-icon.png, `.well-known/security.txt`, llms.txt, robots.txt contents, real 404 handling (soft 404, redirects, missing `errorHandling`) and links to the legally required pages; results are ok / warning / error with a reason. The `404.html` check was removed. See [Architecture](01_Architecture.md#remote-checks-site-health).
+- CLI command `sysinfo:fal:mimetype` and `mimeTypeCompatibility` entries (new `ext_localconf.php`) to repair what the reports module's FAL consistency check lists (fonts, SCSS, favicons saved as PNG, …). See [Architecture](01_Architecture.md#mime-type-clean-up).
 - CLI commands `sysinfo:fal:missing` and `sysinfo:fal:index` to clean up what the file check reports; the module shows a copyable command per directory and the number of file references affected by missing files.
 
 ## Security fixes

@@ -25,6 +25,17 @@ vendor/bin/typo3 sysinfo:fal:missing   # FAL records whose file is gone: delete 
 vendor/bin/typo3 sysinfo:fal:index     # files without FAL record: index them
 ```
 
+## Mime type clean-up (CLI)
+
+Repairs what the FAL consistency check of the reports module lists, e.g. `Mime-type "application/octet-stream" not allowed for file extension "woff2"`. The extension registers `mimeTypeCompatibility` entries for harmless detections (fonts, SCSS/LESS/CSS, MP4/MOV, AI); the command re-indexes the existing records and, with `--convert`, rewrites images whose content does not match the extension (PNG saved as `favicon.ico`):
+
+```
+vendor/bin/typo3 sysinfo:fal:mimetype --dry-run    # list files and the action per file
+vendor/bin/typo3 sysinfo:fal:mimetype --convert    # re-index, and convert images
+```
+
+`--path=/templates/` limits to identifiers starting with that, `--force` skips the question. See `Documentation/01_Architecture.md`.
+
 ## SHA1 baseline
 
 Baselines live in `Resources/Private/SHA1/<version>/`. Generate one for a new core version on a clean install:
