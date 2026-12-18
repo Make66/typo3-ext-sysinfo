@@ -1,6 +1,14 @@
-# Changes for TYPO3 v14 (5.0.0)
+# Changes for TYPO3 v14
 
-## Broken on v14, fixed
+## 5.1.0
+
+### Added
+
+- CLI command `sysinfo:fal:mimetype` and `mimeTypeCompatibility` entries (new `ext_localconf.php`) to repair what the reports module's FAL consistency check lists (fonts, SCSS, favicons saved as PNG, …). See [Architecture](01_Architecture.md#mime-type-clean-up).
+
+## 5.0.0
+
+### Broken on v14, fixed
 
 - **Plugins**: queried `tt_content.list_type`, which was removed in v14 (Important #105538). Plugins are content types now, so the page only lists CTypes. The count query used the result key `` COUNT(`CType`) `` (MySQL quoting only) and two queries joined by array index; it is one `GROUP BY` query with an alias now.
 - **Module parent** `tools` → `system` (#107628).
@@ -11,13 +19,12 @@
 - **File check**: double `/fileadmin` prefix, debug dump in production.
 - **Syslog**: error class 4 (warning) was unknown; date format used `strftime` syntax.
 
-## Added
+### Added
 
 - Domain check became **Site health**: new checks for favicon.ico, apple-touch-icon.png, `.well-known/security.txt`, llms.txt, robots.txt contents, real 404 handling (soft 404, redirects, missing `errorHandling`) and links to the legally required pages; results are ok / warning / error with a reason. The `404.html` check was removed. See [Architecture](01_Architecture.md#remote-checks-site-health).
-- CLI command `sysinfo:fal:mimetype` and `mimeTypeCompatibility` entries (new `ext_localconf.php`) to repair what the reports module's FAL consistency check lists (fonts, SCSS, favicons saved as PNG, …). See [Architecture](01_Architecture.md#mime-type-clean-up).
 - CLI commands `sysinfo:fal:missing` and `sysinfo:fal:index` to clean up what the file check reports; the module shows a copyable command per directory and the number of file references affected by missing files.
 
-## Security fixes
+### Security fixes
 
 - Deprecation log file name from the request was concatenated into the path: path traversal, arbitrary file deletion. Now only `typo3_deprecations_*.log` in `var/log/`.
 - `viewFile` / `deleteFile` accepted any absolute path. Now only files below the public path (resolved with `realpath`); delete is a POST form with confirmation modal.
@@ -25,7 +32,7 @@
 - Group titles and user names were concatenated into HTML in PHP without escaping; now rendered by Fluid.
 - The domain check AJAX route accepted any URL; now it takes only a site identifier and a known check type and resolves the URL from the site configuration.
 
-## Removed
+### Removed
 
 | What | Why |
 |---|---|
