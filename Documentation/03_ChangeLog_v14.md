@@ -1,5 +1,11 @@
 # Changes for TYPO3 v14
 
+## Unreleased
+
+### Added
+
+- CLI command `sysinfo:fal:exports` to clean up what the reports module lists as "XML/T3D export files". See [Architecture](01_Architecture.md#export-file-clean-up).
+
 ## 5.1.0
 
 ### Added

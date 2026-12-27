@@ -36,6 +36,18 @@ vendor/bin/typo3 sysinfo:fal:mimetype --convert    # re-index, and convert image
 
 `--path=/templates/` limits to identifiers starting with that, `--force` skips the question. See `Documentation/01_Architecture.md`.
 
+## Export file clean-up (CLI)
+
+The reports module (System > Reports > Status, "XML/T3D export files") lists the `.t3d` and `.xml` files in `_temp_/importexport/`. It only reads `sys_file`, so files deleted outside of TYPO3 stay listed. The command removes these records:
+
+```
+vendor/bin/typo3 sysinfo:fal:exports --dry-run       # list every export file and what would be done
+vendor/bin/typo3 sysinfo:fal:exports                 # remove records whose file is gone
+vendor/bin/typo3 sysinfo:fal:exports --delete-files  # also delete the export files that still exist
+```
+
+`--path=/user_upload/` limits to identifiers starting with that, `--force` skips the question. Files that are still referenced and files in offline storages are never touched. If a `_recycler_` folder applies, existing files are moved there.
+
 ## SHA1 baseline
 
 Baselines live in `Resources/Private/SHA1/<version>/`. Generate one for a new core version on a clean install:
