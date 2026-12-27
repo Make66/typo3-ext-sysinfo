@@ -24,3 +24,15 @@ vendor/bin/typo3 sysinfo:fal:mimetype --path=/templates/ -f  # only identifiers 
 - **convert** (only with `--convert`): the image content does not match the extension, e.g. a PNG saved as `favicon.ico`. It is rewritten with PHP GD in the format of its extension (ICO with a PNG inside, JPEG on white background), so file name and references stay. JPEG content saved as `.png` grows in size.
 - **review**: anything else, e.g. HTML detected in a `.js` file. Not changed; check these files by hand.
 - **missing**: the record exists, the file does not. Not changed; update the storage index first.
+
+## Export file clean-up (CLI)
+
+The reports module (System > Reports > Status, "XML/T3D export files") lists the `.t3d` and `.xml` files in `_temp_/importexport/`. It only reads `sys_file`, so files deleted outside of TYPO3 stay listed. The command removes these records:
+
+```
+vendor/bin/typo3 sysinfo:fal:exports --dry-run       # list every export file and what would be done
+vendor/bin/typo3 sysinfo:fal:exports                 # remove records whose file is gone
+vendor/bin/typo3 sysinfo:fal:exports --delete-files  # also delete the export files that still exist
+```
+
+`--path=/user_upload/` limits to identifiers starting with that, `--force` skips the question. Files that are still referenced and files in offline storages are never touched. If a `_recycler_` folder applies, existing files are moved there.
