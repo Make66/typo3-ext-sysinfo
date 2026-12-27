@@ -1,6 +1,6 @@
 # Changes for TYPO3 v14
 
-## Unreleased
+## 5.2.0
 
 ### Added
 
