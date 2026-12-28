@@ -1,5 +1,11 @@
 # Changes for TYPO3 v14
 
+## Unreleased
+
+### Added
+
+- `mimeTypeCompatibility` entry for RAR archives, which libmagic reports as `application/x-rar`.
+
 ## 5.2.0
 
 ### Added
