@@ -33,6 +33,7 @@ final class MimeTypeService
     public const COMPATIBILITY = [
         'application/octet-stream' => ['woff' => 'font/woff', 'woff2' => 'font/woff2'],
         'application/pdf' => ['ai' => 'application/postscript'],
+        'application/x-rar' => ['rar' => 'application/vnd.rar'],
         'text/troff' => ['css' => 'text/css'],
         'text/x-asm' => ['css' => 'text/css', 'less' => 'text/less', 'sass' => 'text/x-sass', 'scss' => 'text/x-scss'],
         'video/3gpp' => ['mp4' => 'video/mp4'],

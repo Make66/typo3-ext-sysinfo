@@ -11,7 +11,7 @@ In detail:
 
 ## Mime type clean-up (CLI)
 
-The reports module (System > Reports > Status, FAL consistency check) lists files whose stored mime type does not match the file extension, e.g. `Mime-type "application/octet-stream" not allowed for file extension "woff2"`. The extension adds `mimeTypeCompatibility` entries for harmless cases (fonts, SCSS/LESS/CSS, MP4/MOV, AI; see `MimeTypeService::COMPATIBILITY`; values in `config/system/` take precedence), and the command repairs the existing records:
+The reports module (System > Reports > Status, FAL consistency check) lists files whose stored mime type does not match the file extension, e.g. `Mime-type "application/octet-stream" not allowed for file extension "woff2"`. The extension adds `mimeTypeCompatibility` entries for harmless cases (fonts, SCSS/LESS/CSS, MP4/MOV, AI, RAR; see `MimeTypeService::COMPATIBILITY`; values in `config/system/` take precedence), and the command repairs the existing records:
 
 ```
 vendor/bin/typo3 sysinfo:fal:mimetype --dry-run              # list every file and what would be done
